@@ -1,7 +1,7 @@
 ---
 title: "C++ 초급 | 표준 입출력과 Makefile로 빌드하기"
 date: 2026-12-13 01:39:00 +0900
-categories: ["C++ 프로그래밍","초급"]
+categories: ["You Can C++ (Basic)"]
 tags: ["유튜브 강의","C++","Makefile","표준 입출력"]
 math: false
 series_id: youtube-lecture-notes

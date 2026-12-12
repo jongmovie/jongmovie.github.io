@@ -1,0 +1,534 @@
+- title: Finance_Numercial_Method
+  outline:
+  - - 이항모형
+    - 이항모형과 유럽형 옵션의 가격
+  - - 이항모형
+    - 방법 2. 함수로 구현하는 방법
+  - - 이항모형
+    - 방법 3. 분할 컴파일
+  - - Chapter 3. American Option
+  - - Chapter 4
+    - 4.6 Function Templates
+  - - Chapter 4
+    - 4.7 Computing Implied Volatility
+  - - Chapter 5. Monte Carlo Methods
+    - 5.1 Path-dependent Options
+  - - Chapter 5. Monte Carlo Methods
+    - 5.2 Valuation
+  - - Chapter 5. Monte Carlo Methods
+    - 5.3 Pricing Error
+  - - Chapter 5. Monte Carlo Methods
+    - 5.4 Greek Parameters
+  - - Chapter 5. Monte Carlo Methods
+    - 5.5 Variance Reduction
+  - - 편미분방정식
+    - 6.1 Parabolic Partial Differential Equations
+  - - 편미분방정식
+    - 6.2 Explicit Method
+  - - 편미분방정식
+    - 6.3 Implicit Schemes
+  - - 편미분방정식
+    - 6.4 Crank-Nicolson Method
+- title: CUDA 병렬 컴퓨팅
+  outline:
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 3.1 CUDA 프로그램의 구조 및 흐름
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 3.2 CUDA 기초메모리 API
+    - 가. 디바이스 메모리 할당 — cudaMalloc()
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 3.2 CUDA 기초메모리 API
+    - 나. 디바이스 메모리 해제 — cudaFree()
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 3.2 CUDA 기초메모리 API
+    - 다. 디바이스 메모리 초기화 — cudaMemset()
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 3.2 CUDA 기초메모리 API
+    - 라. 에러 코드 확인 — cudaGetErrorName()
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 호스트-디바이스 메모리 데이터 복사 API
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - CUDA로 작성하는 벡터의 합 프로그램
+  - - 3장. CUDA 프로그램의 기본 흐름
+    - 3.4 CUDA 알고리즘의 성능 측정
+  - - 4장. CUDA 스레드 계층
+    - 4.1.2 CUDA 스레드 계층을 위한 내장 변수들
+  - - 4장. CUDA 스레드 계층
+    - 4.2 CUDA 스레드 구조와 커널 호출
+  - - 4장. CUDA 스레드 계층
+    - 4.3 큰 벡터에 대한 벡터 합 CUDA 프로그램 – 스레드 레이아웃
+  - - 5. 스레드 레이아웃과 인덱싱
+    - 5.2 스레드 인덱싱
+  - - 6장. CUDA 실행 모델
+    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
+    - 6.2.1 그리드 → GPU
+  - - 6장. CUDA 실행 모델
+    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
+    - 6.2.2 스레드 블록 → SM
+  - - 6장. CUDA 실행 모델
+    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
+    - 6.2.3 워프와 스레드
+  - - 6장. CUDA 실행 모델
+    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
+    - 6.2.4 무비용 문맥 교환
+  - - 6장. CUDA 실행 모델
+    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
+    - 6.2.5 워프 분기
+  - - 6장. CUDA 실행 모델
+    - 6.3 메모리 접근 대기 시간 숨기기 전략
+  - - 6장. CUDA 실행 모델
+    - 6.4 GPU 정보 확인하기
+  - - 7장. 행렬 곱셈
+    - 7.1 스레드 레이아웃
+  - - 7장. 행렬 곱셈
+    - 7.2 스레드 인덱싱
+  - - 7장. 행렬 곱셈
+    - 7.3 행렬 C의 크기가 블록 최대 크기보다 작은 경우
+  - - 7장. 행렬 곱셈
+    - 7.4 행렬 C의 크기가 블록 최대 크기보다 큰 경우
+- title: 이자율 모형 I
+  source_url: https://s-space.snu.ac.kr/handle/10371/174877
+  outline:
+  - - 제1절 서론
+  - - 제2절 일반균형모형과 무재정모형
+  - - 제2절 일반균형모형과 무재정모형
+    - 2.1 일반균형모형
+  - - 제2절 일반균형모형과 무재정모형
+    - 2.2 무재정모형
+  - - 제3절 Black-Scholes환경과 이자율의 변동
+  - - 제4절 금융상품가치의 편미분방정식
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.1. 금융상품가치에 대한 편미분방정식의 고전적 도출
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.2. 편미분방정식을 도출하기 위한 첫 번째 단계
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.3. 편미분방정식을 도출하기 위한 두 번째 단계
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.4. 편미분방정식을 도출하기 위한 세 번째 단계
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.5. 편미분방정식을 도출하기 위한 네 번째 단계
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.6. 편미분방정식을 도출하기 위한 다섯 번째 단계
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.7. 이자율위험의 시장가치
+  - - 제4절 금융상품가치의 편미분방정식
+    - 4.8. 할인채가치의 편미분방정식
+  - - 제5절 이자율모형의 개요
+  - - 제5절 이자율모형의 개요
+    - 5.1. 단요인이자율모형
+  - - 제5절 이자율모형의 개요
+    - 5.2. 다요인이자율모형
+  - - 제5절 이자율모형의 개요
+    - 5.3. 선도이자율모형
+  - - 제5절 이자율모형의 개요
+    - 5.4. CEV모형
+  - - 제6절 Merton이자율모형
+  - - 제6절 Merton이자율모형
+    - 6.1. 모형
+  - - 제6절 Merton이자율모형
+    - 6.2. 할인채가치
+  - - 제6절 Merton이자율모형
+    - 6.3. 선도이자율
+  - - 제6절 Merton이자율모형
+    - 6.4. 일드
+  - - 제7절 Vasicek이자율모형
+  - - 제7절 Vasicek이자율모형
+    - 7.1. 모형
+  - - 제7절 Vasicek이자율모형
+    - 7.2. 할인채가치
+  - - 제7절 Vasicek이자율모형
+    - 7.3. 선도이자율
+  - - 제7절 Vasicek이자율모형
+    - 7.4. 일드
+  - - 제8절 Hull-White이자율모형
+  - - 제8절 Hull-White이자율모형
+    - 8.1. 모형
+  - - 제8절 Hull-White이자율모형
+    - 8.2. 할인채가치
+  - - 제8절 Hull-White이자율모형
+    - 8.3. 선도이자율
+  - - 제8절 Hull-White이자율모형
+    - 8.4. 일드
+  - - 제9절 CIR모형
+  - - 제9절 CIR모형
+    - 9.1. 모형
+  - - 제9절 CIR모형
+    - 9.2. 이자율의 적률
+  - - 제9절 CIR모형
+    - 9.3. 할인채가치
+  - - 제9절 CIR모형
+    - 9.4. 비중심확률분포
+  - - 제9절 CIR모형
+    - 9.5. 현물이자율의 확률분포
+  - - 제9절 CIR모형
+    - 9.6. 현물이자율의 비음수성
+  - - 제9절 CIR모형
+    - 9.7. 선도이자율
+  - - 제9절 CIR모형
+    - 9.8. 일드
+  - - 제9절 CIR모형
+    - 9.9. 국소마팅게일
+  - - 제10절 Ho-Lee이자율모형
+  - - 제10절 Ho-Lee이자율모형
+    - 10.1. 모형
+  - - 제10절 Ho-Lee이자율모형
+    - 10.2. 할인채가치
+  - - 제10절 Ho-Lee이자율모형
+    - 10.3. 선도이자율
+  - - 제10절 Ho-Lee이자율모형
+    - 10.4. 일드
+  - - 제11절 기타 1요인 이자율모형
+  - - 제11절 기타 1요인 이자율모형
+    - 11.1. 기간구조모형들의 요약
+  - - 제11절 기타 1요인 이자율모형
+    - 11.2. 기하Brown운동이자율모형
+  - - 제11절 기타 1요인 이자율모형
+    - 11.3. Brennan-Schwartz이자율모형
+  - - 제11절 기타 1요인 이자율모형
+    - 11.4. Black-Karasinski이자율모형
+  - - 제11절 기타 1요인 이자율모형
+    - 11.5. 정상분포와 다항식모형
+  - - 제11절 기타 1요인 이자율모형
+    - 11.6. 카오스를 생성하는 현물이자율모형
+- title: 이자율 모형 II
+  source_url: https://s-space.snu.ac.kr/handle/10371/176772
+  outline:
+  - - 제1절 HJM모형
+  - - 제1절 HJM모형
+    - 1.1. 선도이자율
+  - - 제1절 HJM모형
+    - 1.2. 선도이자율의 동적특성
+  - - 제1절 HJM모형
+    - 1.3. 무재정조건
+  - - 제1절 HJM모형
+    - 1.4. 위험중립확률측도 하에서 HJM모형
+  - - 제1절 HJM모형
+    - 1.5. HJM모형과 아핀일드모형
+  - - 제1절 HJM모형
+    - 1.6. HJM모형의 적용
+  - - 제1절 HJM모형
+    - 1.7 Markov모형
+  - - 제1절 HJM모형
+    - 1.8 HJM모형의 폭팔성
+  - - 제2절 다요인아핀모형
+  - - 제2절 다요인아핀모형
+    - 2.1. 2요인모형
+  - - 제2절 다요인아핀모형
+    - 2.2. 2요인모형과 금융파생상품가치
+  - - 제2절 다요인아핀모형
+    - 2.3. Riccati형 미분방정식
+  - - 제3절 2요인Vasicek모형
+  - - 제3절 2요인Vasicek모형
+    - 3.1. 정준2요인Vasicek모형
+  - - 제3절 2요인Vasicek모형
+    - 3.2. 할인채의 가치평가
+  - - 제3절 2요인Vasicek모형
+    - 3.3. 장기이자율
+  - - 제3절 2요인Vasicek모형
+    - 3.4. Gauss요인과정
+  - - 제3절 2요인Vasicek모형
+    - 3.5. 정준2요인Vasicek모형의 통계량들
+  - - 제3절 2요인Vasicek모형
+    - 3.6. 2요인Vasicek모형의 추정
+  - - 제3절 2요인Vasicek모형
+    - 3.7. 선도확률측도과 할인채옵션
+  - - 제4절 2요인CIR모형
+  - - 제4절 2요인CIR모형
+    - 4.1. 모형
+  - - 제4절 2요인CIR모형
+    - 4.2. 할인채가치
+  - - 제5절 2요인혼합모형
+  - - 제5절 2요인혼합모형
+    - 5.1. 모형
+  - - 제5절 2요인혼합모형
+    - 5.2. 할인채가치
+  - - 제6절 선도LIBOR모형
+  - - 제6절 선도LIBOR모형
+    - 6.1. 선도이자율의 문제점
+  - - 제6절 선도LIBOR모형
+    - 6.2. LIBOR와 선도LIBOR
+  - - 제6절 선도LIBOR모형
+    - 6.3. 스왑율
+  - - 제6절 선도LIBOR모형
+    - 6.4. Backset LIBOR의 가치평가
+  - - 제6절 선도LIBOR모형
+    - 6.5. Black의 캪릿가치평가식
+  - - 제6절 선도LIBOR모형
+    - 6.6. 선도LIBOR의 변동성와 할인채가치의 변동성
+  - - 제6절 선도LIBOR모형
+    - 6.7. 선도LIBOR모형의 추정
+  - - 제6절 선도LIBOR모형
+    - 6.8. 할인채모형의 추정
+  - - 제6절 선도LIBOR모형
+    - 6.9. 위험중립확률측도와 선도확률측도
+  - - 제7절 채권옵션
+  - - 제7절 채권옵션
+    - 7.1. 채권파생상품
+  - - 제7절 채권옵션
+    - 7.2. 현물이자율모형과 채권옵션
+  - - 제7절 채권옵션
+    - 7.3. HJM모형과 채권옵션
+  - - 제7절 채권옵션
+    - 7.4. Inui-Kijima모형
+  - - 제8절 선물옵션
+  - - 제8절 선물옵션
+    - 8.1. 선도가치와 선물가치
+  - - 제8절 선물옵션
+    - 8.2. 확률이자율과 옵션가치평가
+  - - 제8절 선물옵션
+    - 8.3. Black공식
+  - - 제8절 선물옵션
+    - 8.4. 선도옵션과 선물옵션
+  - - 제8절 선물옵션
+    - 8.5. 채권선물
+  - - 제8절 선물옵션
+    - 8.6. 어리어스왑과 어리어캪
+  - - 제9절 BGM모형
+- title: 이자율 모형 III
+  source_url: https://s-space.snu.ac.kr/handle/10371/176773
+  outline:
+  - - 제1부 수치적 기법들
+    - 제1절 국소근사법
+  - - 제1부 수치적 기법들
+    - 제1절 국소근사법
+    - 1.1. Taylor근사
+  - - 제1부 수치적 기법들
+    - 제1절 국소근사법
+    - 1.2. Padé근사
+  - - 제1부 수치적 기법들
+    - 제2절 직교최소제곱추정
+  - - 제1부 수치적 기법들
+    - 제2절 직교최소제곱추정
+    - 2.1. 직교멱함수
+  - - 제1부 수치적 기법들
+    - 제2절 직교최소제곱추정
+    - 2.2. 직교멱함수와 최소제곱추정
+  - - 제1부 수치적 기법들
+    - 제2절 직교최소제곱추정
+    - 2.3. Fourier근사
+  - - 제1부 수치적 기법들
+    - 제2절 직교최소제곱추정
+    - 2.4. 직교함수근사
+  - - 제1부 수치적 기법들
+    - 제2절 직교최소제곱추정
+    - 2.5. 미니맥스근사와 Chebyshev절약
+  - - 제1부 수치적 기법들
+    - 제3절 보간법
+  - - 제1부 수치적 기법들
+    - 제3절 보간법
+    - 3.1. Lagrange보간법
+  - - 제1부 수치적 기법들
+    - 제3절 보간법
+    - 3.2. Hermite보간법
+  - - 제1부 수치적 기법들
+    - 제3절 보간법
+    - 3.3. 기수함수보간법
+  - - 제1부 수치적 기법들
+    - 제4절 Chebyshev보간법
+  - - 제1부 수치적 기법들
+    - 제4절 Chebyshev보간법
+    - 4.1. Runge현상
+  - - 제1부 수치적 기법들
+    - 제4절 Chebyshev보간법
+    - 4.2. 보간오차
+  - - 제1부 수치적 기법들
+    - 제4절 Chebyshev보간법
+    - 4.3. Chebyshev회귀식
+  - - 제1부 수치적 기법들
+    - 제5절 스플라인
+  - - 제1부 수치적 기법들
+    - 제5절 스플라인
+    - 5.1. 구분적 보간
+  - - 제1부 수치적 기법들
+    - 제5절 스플라인
+    - 5.2. 스플라인함수
+  - - 제1부 수치적 기법들
+    - 제5절 스플라인
+    - 5.3. 3차스플라인
+  - - 제1부 수치적 기법들
+    - 제5절 스플라인
+    - 5.4. 스플라인의 오차
+  - - 제2부 이자율기간구조의 추정
+    - 제6절 이자율기간구조의 추정법
+  - - 제2부 이자율기간구조의 추정
+    - 제6절 이자율기간구조의 추정법
+    - 6.1. 추정의 필요성과 중요성
+  - - 제2부 이자율기간구조의 추정
+    - 제6절 이자율기간구조의 추정법
+    - 6.2. 통계적 접근법과 이론적 접근법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.1. 통계적 접근법의 기본
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.2. McCulloch법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.3. Houglet법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.4. Vasicek-Fong법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.5. Nelson-Siegel법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.6. Adams-Van Deventer법
+  - - 제2부 이자율기간구조의 추정
+    - 제7절 통계적 접근법
+    - 7.7. B-스플라인법
+  - - 제2부 이자율기간구조의 추정
+    - 제8절 이론적 방법 I
+  - - 제2부 이자율기간구조의 추정
+    - 제8절 이론적 방법 I
+    - 8.1. 개관
+  - - 제2부 이자율기간구조의 추정
+    - 제8절 이론적 방법 I
+    - 8.2. 확률미분방정식의 수치해법
+  - - 제2부 이자율기간구조의 추정
+    - 제8절 이론적 방법 I
+    - 8.3. GMM에 의한 모수추정
+  - - 제2부 이자율기간구조의 추정
+    - 제8절 이론적 방법 I
+    - 8.4. 최우추정법과 준최우추정법
+  - - 제2부 이자율기간구조의 추정
+    - 제9절 이론적 방법 II
+  - - 제2부 이자율기간구조의 추정
+    - 제9절 이론적 방법 II
+    - 9.1. Pedersen법
+  - - 제2부 이자율기간구조의 추정
+    - 제9절 이론적 방법 II
+    - 9.2. Aït-Sahalia법
+  - - 제2부 이자율기간구조의 추정
+    - 제9절 이론적 방법 II
+    - 9.3. Egorov-Li-Xu법
+  - - 제2부 이자율기간구조의 추정
+    - 제9절 이론적 방법 II
+    - 9.4. 스펙트럴 일반화 적률법
+  - - 제2부 이자율기간구조의 추정
+    - 제9절 이론적 방법 II
+    - 9.5. 아핀함수와 스펙트럴 일반화 적률법
+  - - 제2부 이자율기간구조의 추정
+    - 제10절 효율적률법
+- title: 인공신경망기초
+  playlist_id: PLfGJDDf2OqlSAL9kE4FvT_rG4DH_8S4AQ
+  source_url: https://www.youtube.com/playlist?list=PLfGJDDf2OqlSAL9kE4FvT_rG4DH_8S4AQ
+  lessons:
+  - id: I5r3BZDdAlg
+    title: '[Neural Network 13] 제한된 볼츠만 머신 (Restricted Boltzmann Machine, RBM) 이론 및 실습영상입니다'
+- title: Deep Learning 101
+  playlist_id: PLfGJDDf2OqlQkHqKB7uonQGeNRfUo_TMe
+  source_url: https://www.youtube.com/playlist?list=PLfGJDDf2OqlQkHqKB7uonQGeNRfUo_TMe
+  lessons:
+  - id: Yf_-bj2Zaq4
+    title: '[Deep Learning 101] ResNet 잔차신경망이란? (feat.기울기소실문제)'
+- title: 수치컴퓨팅및 GPU프로그래밍
+  playlist_id: PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L
+  source_url: https://www.youtube.com/playlist?list=PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L
+  lessons:
+  - id: A9plk9Uw3p4
+    title: '1-1: Introduction to CSEG437'
+- title: C++ 기초 문법
+  playlist_id: PLWKwcHKTXy5RSvmpWyWAG9kWMEqI2AYjn
+  source_url: https://www.youtube.com/playlist?list=PLWKwcHKTXy5RSvmpWyWAG9kWMEqI2AYjn
+  lessons:
+  - id: pjhPBHbweaY
+    title: 프로그래밍 학습이 어려운 이유 | 코딩 기초
+  level: 초급
+- title: C++ 고급 알고리즘/자료구조
+  playlist_id: PLWKwcHKTXy5SDbr6YuHIXpXeoybLCwX1e
+  source_url: https://www.youtube.com/playlist?list=PLWKwcHKTXy5SDbr6YuHIXpXeoybLCwX1e
+  lessons:
+  - id: X-pZhNDLayg
+    title: 시간복잡도·공간복잡도 | C++ 알고리즘 기초
+  level: 고급
+- title: Black Scholes - Sliced and Diced
+  playlist_id: PLS3zAvd8Oxey3aBAZuglIpQYWhQSH0VTc
+  source_url: https://www.youtube.com/playlist?list=PLS3zAvd8Oxey3aBAZuglIpQYWhQSH0VTc
+  lessons:
+  - id: -qa2B_sCpZQ
+    title: Black Scholes PDE Derivation using Delta Hedging
+- title: 'Volatility Surface: Local and Stochastic Volatility models'
+  playlist_id: PLS3zAvd8OxexdeTQhhClK_jTGikAK0PJV
+  source_url: https://www.youtube.com/playlist?list=PLS3zAvd8OxexdeTQhhClK_jTGikAK0PJV
+  lessons:
+  - id: Z2Iz4Fg6UUg
+    title: 'Local Volatility Model: Dupire PDE and Valuation/Pricing PDE Derivations and Comparisons'
+- title: 'Stochastic Calculus: PDEs/Particles view'
+  playlist_id: PLS3zAvd8OxezhMZKhpVymBTrEDlKb1MmB
+  source_url: https://www.youtube.com/playlist?list=PLS3zAvd8OxezhMZKhpVymBTrEDlKb1MmB
+  lessons:
+  - id: P9qar8mv3Tk
+    title: Diffusion Equation - Derivation and Explanation using Brownian
+- title: '[강의] 멀티코어프로그래밍 - 실습'
+  playlist_id: PLBrGAFAIyf5rM7V7KZo2XJ2TGBx2fO_BL
+  source_url: https://www.youtube.com/playlist?list=PLBrGAFAIyf5rM7V7KZo2XJ2TGBx2fO_BL
+  lessons:
+  - id: DBFuaaJWeP8
+    title: '[MP] Lab 1-1. Hello OpenMP! (문제설명)'
+- title: '[Course] Multi-core Programming - (강의)멀티코어 프로그래밍'
+  playlist_id: PLBrGAFAIyf5pp3QNigbh2hRU5EUD0crgI
+  source_url: https://www.youtube.com/playlist?list=PLBrGAFAIyf5pp3QNigbh2hRU5EUD0crgI
+  lessons:
+  - id: si3B4mYVWrE
+    title: '[Winter school 2019] Week #1-2. Introduction to parallel computing (Part 1) [한국어/KOR]'
+- title: 🚫 C++에서 절대 쓰지마라!
+  playlist_id: PLrj92cHmwIMfantOAVKAaYQmGRnZhxt1n
+  source_url: https://www.youtube.com/playlist?list=PLrj92cHmwIMfantOAVKAaYQmGRnZhxt1n
+  lessons:
+  - id: U9_RQBQrV2M
+    title: 'C++ 역사상 최악의 설계? vector bool의 진실 | 표준위원회도 ‘망했다’고 인정한 그 놈… vector bool 해부 | Proxy객체 | C++에서 절대 쓰지마라 #1'
+  level: 고급
+- title: 🤡 CPU가 행복해지는 코드 만들기
+  playlist_id: PLrj92cHmwIMe4WtWVccpT1erXKUGQvIjf
+  source_url: https://www.youtube.com/playlist?list=PLrj92cHmwIMe4WtWVccpT1erXKUGQvIjf
+  lessons:
+  - id: H6CVXB6U0Yw
+    title: '초보도 이해하는 메모리 단편화(Fragmentation) | 메모리 단편화가 프로그램을 망친다?! | C언어 필수 상식: 메모리 단편화 5분 만에 이해하기'
+  level: 고급
+- title: Modern C++ 강의
+  playlist_id: PLomnm9OqaUWk_ZdDGhp0JWY32LscjpCrd
+  source_url: https://www.youtube.com/playlist?list=PLomnm9OqaUWk_ZdDGhp0JWY32LscjpCrd
+  lessons:
+  - id: g2sD7ooKCZY
+    title: 1. [Modern C++] Introduction
+  level: 중급
+- title: You Can C++ (Basic)
+  playlist_id: PLXTCrLP134b71o73YJVaYSrL2OQSYJlX-
+  source_url: https://www.youtube.com/playlist?list=PLXTCrLP134b71o73YJVaYSrL2OQSYJlX-
+  lessons:
+  - id: nGfmwtkksm8
+    title: '[OOP 1강] You Can C++ | Makefile, Shell Script (셸 스크립트), I/O (표준 입출력)'
+  level: 초급
+- title: QuantLib Python 강의
+  channel: '@dk_consulting'
+  source_url: https://www.youtube.com/@dk_consulting
+  lessons:
+  - id: BMBp_GuN4SE
+    title: Quantlib Python 강의 개요
+  - id: vWG73AuuqOk
+    title: '1.Fixed Rate Bond 강의 : 고정금리이표채권(상)'
+  - id: X7Zb8D1_dlI
+    title: '1.Fixed Rate Bond 강의 : 고정금리이표채권(하)'
+  - id: nBfPYlHDIf8
+    title: '1.fixed Rate Bond : 비정형채권, Spread Calibration'
+  - id: 0Raoo15HORU
+    title: '2. Floating Rate Bond : 변동금리채권,기준금리, Fixing'
+  - id: Rq-v8VT-9ng
+    title: '3. Floating Rate Bond 강의 : 기준금리 검증, 비정형 현금흐름 반영'
+  - id: Iv2_d9iaTAQ
+    title: '4. ZeroCouponBond강의 : 할인채, 복리채, 단리채'
+  - id: NWAifX8VSVU
+    title: 5. Hull-White Trinomial 모델을 이용한 Callable Bond 평가
+  - id: 1OXiu2Ax-aU
+    title: 6.Corporate Loan Modeling
+  - id: AVSaIgR-f1Q
+    title: 7. Interest Rate Swap 모델링
+  - id: YEkg-RizxZs
+    title: 8. Basis Swap, Cross Currency Basis Swap
+  - id: q72G7i3Lm90
+    title: 9. Equity Option (European, American, Bermudan, Digital Option)
+  - id: j7cgKCUr76Y
+    title: 10. Monte-Carlo Simulation을 이용한 옵션 프라이싱

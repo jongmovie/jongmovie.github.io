@@ -1,7 +1,7 @@
 ---
 title: "QuantLib 01 | 할인곡선에서 무이표채 가격까지"
 date: 2026-12-13 01:28:00 +0900
-categories: ["유튜브 강의", "금융공학 · QuantLib"]
+categories: ["QuantLib Python 강의"]
 tags: [QuantLib, Python, 할인계수, 무이표채, 기간구조]
 math: true
 series_id: youtube-lecture-notes

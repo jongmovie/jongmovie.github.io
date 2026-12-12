@@ -9,6 +9,9 @@ source_chapter: "3장 CUDA 프로그램의 기본 흐름"
 source_section: "3.1 CUDA 프로그램의 구조 및 흐름"
 source_pdf_start: 1
 source_pdf_end: 1
+course_path:
+- 3장. CUDA 프로그램의 기본 흐름
+- 3.1 CUDA 프로그램의 구조 및 흐름
 ---
 
 ## 3장. CUDA 프로그램의 기본 흐름

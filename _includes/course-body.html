@@ -1,0 +1,8 @@
+{% if include.course.children.size > 0 %}
+  {% include course-entries.html entries=include.course.children %}
+{% else %}
+  <p class="course-empty text-muted">등록된 단원이 없습니다.</p>
+{% endif %}
+{% if include.course.source_url %}
+  <p class="course-source"><a href="{{ include.course.source_url | escape }}">원본 자료</a></p>
+{% endif %}

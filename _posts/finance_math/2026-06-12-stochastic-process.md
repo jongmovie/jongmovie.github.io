@@ -1,9 +1,11 @@
 ---
 title: "금융수학 1: 확률과정(Stochastic Process)"
 date: 2026-06-12 10:00:00 +0900
-categories: ["금융수학 및 파생상품 모델", "금융수학"]
+categories: ["금융수학"]
 order: 1
 math: true
+course_path:
+- '금융수학 1: 확률과정(Stochastic Process)'
 ---
 
 # 확률과정 (Stochastic Process)

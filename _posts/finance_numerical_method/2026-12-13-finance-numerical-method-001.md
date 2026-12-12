@@ -1,7 +1,7 @@
 ---
 title: "금융 수치해석 01 | 이항모형과 유럽형 옵션의 가격"
 date: 2026-12-13 00:37:00 +0900
-categories: ["논문 및 서적", "금융 수치해석"]
+categories: ["Finance_Numercial_Method"]
 tags: [이항모형, CRR, "C++"]
 math: true
 series_id: finance-numerical-method
@@ -9,6 +9,12 @@ series_index: 1
 source_pdf_start: 1
 source_pdf_end: 2
 source_section: "도입 및 방법 1. 하나의 main 함수에 코드를 구현한다."
+course_path:
+- 이항모형
+- 이항모형과 유럽형 옵션의 가격
+course_sections:
+- title: 방법 1. 하나의 main 함수에 코드를 구현한다
+  anchor: method-1
 ---
 
 이항 모델에서 자산의 가격은 이산적인 시간 스텝 $n=0,1,2,\ldots$로 변화한다.
@@ -68,7 +74,7 @@ $$
 
 이제 우리는 이러한 공식을 바탕으로 간단한 이항 모형 가격 결정 모형을 코드로 작성해 보자. 여러 가지 방법으로 구현해 보고 가장 최적의 코드를 구현해 보자.
 
-## 방법 1. 하나의 main 함수에 코드를 구현한다
+## 방법 1. 하나의 main 함수에 코드를 구현한다 {#method-1}
 
 코드의 흐름은 다음과 같다. 데이터 입력 → 정상적인 값인지 check → 차익거래가 존재하는지 check → 위험중립확률 계산 → 내가 원하는 시점의 노드에서의 주식의 가격 출력
 

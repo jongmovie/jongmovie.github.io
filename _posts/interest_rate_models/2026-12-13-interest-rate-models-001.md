@@ -1,7 +1,7 @@
 ---
 title: "이자율 모형 I · 01 | 기간구조와 이자율 모형이 필요한 이유"
 date: 2026-12-13 00:51:00 +0900
-categories: ["논문 및 서적", "이자율 모형 I"]
+categories: ["이자율 모형 I"]
 tags: [서론, 이자율 기간구조, 할인계수, 채권옵션, Python]
 math: true
 series_id: interest-rate-models
@@ -13,6 +13,8 @@ source_print_start: 1
 source_print_end: 1
 source_pdf_start: 8
 source_pdf_end: 8
+course_path:
+- 제1절 서론
 ---
 
 만기가 다른 무이표채의 가격을 알면 오늘의 이자율 기간구조를 그릴 수 있다. 이 곡선이 주어지면 지급 시점과 금액이 확정된 채권의 현재가치를 계산할 수 있다. 채권에 옵션이 붙으면 미래의 채권가격에 따라 지급액이 달라진다. 이 글에서는 현재의 할인곡선을 똑같이 설명하는 두 모형에서도 채권옵션의 가격이 달라질 수 있음을 살펴본다.

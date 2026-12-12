@@ -1,0 +1,16 @@
+---
+layout: page
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/course-navigation.css' | relative_url }}">
+<div class="course-navigation">
+  {% for course in site.data.course_navigation %}
+    <details id="course-{{ course.title | slugify: 'pretty' | escape }}" class="course-card">
+      <summary>
+        <span class="course-title">{{ course.title | escape }}</span>
+        {% if course.level %}<span class="course-state text-muted">{{ course.level | escape }}</span>{% endif %}
+      </summary>
+      {% include course-body.html course=course %}
+    </details>
+  {% endfor %}
+</div>

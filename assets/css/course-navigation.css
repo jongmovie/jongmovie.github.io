@@ -1,0 +1,57 @@
+.course-navigation .course-card {
+  border: 1px solid var(--main-border-color, #8885);
+  border-radius: .5rem;
+  margin-bottom: .65rem;
+}
+
+.course-navigation .course-card > summary {
+  padding: .75rem .9rem;
+}
+
+.course-navigation summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.course-navigation summary:focus-visible {
+  outline: 2px solid var(--link-color, currentColor);
+  outline-offset: -2px;
+}
+
+.course-navigation .course-title {
+  font-weight: 600;
+}
+
+.course-navigation .course-entries {
+  list-style: none;
+  margin: .25rem 0 .8rem;
+  padding: 0 0 0 1rem;
+}
+
+.course-navigation .course-entries .course-entries {
+  border-inline-start: 1px solid var(--main-border-color, #8885);
+  margin-inline-start: .4rem;
+}
+
+.course-navigation .course-entries > li {
+  margin: .35rem .8rem .35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.course-navigation .course-state {
+  font-size: .78em;
+  margin-inline-start: .45rem;
+  white-space: nowrap;
+}
+
+.course-navigation .course-source,
+.course-navigation .course-empty,
+.course-navigation .course-unit-link {
+  margin-inline: 1rem;
+}
+
+.course-navigation .course-source,
+.course-navigation .course-empty {
+  font-size: .9em;
+  margin-block: .35rem .8rem;
+}
