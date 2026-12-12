@@ -33,6 +33,7 @@
   - 수치해석
   - 금융 수치해석
 - title: CUDA 병렬 컴퓨팅
+  numbered_outline: true
   outline:
   - - 3.1 CUDA 프로그램의 구조 및 흐름
   - - 3.2 CUDA 기초메모리 API

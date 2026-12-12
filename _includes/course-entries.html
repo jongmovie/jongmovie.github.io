@@ -2,19 +2,20 @@
 {% if entries.size > 0 %}
 <ul class="course-entries">
   {% for entry in entries %}
+  {% assign entry_title = entry.display_title | default: entry.title | escape %}
   <li>
     {% if entry.url %}
-      <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+      <a href="{{ entry.url | relative_url }}">{{ entry_title }}</a>
     {% elsif entry.children.size > 0 %}
       <details class="course-branch">
-        <summary>{{ entry.title | escape }}</summary>
+        <summary>{{ entry_title }}</summary>
         {% include course-entries.html entries=entry.children %}
       </details>
     {% elsif entry.source_url %}
-      <a href="{{ entry.source_url | escape }}">{{ entry.title | escape }}</a>
+      <a href="{{ entry.source_url | escape }}">{{ entry_title }}</a>
       <span class="course-state text-muted">원본 영상</span>
     {% else %}
-      <span>{{ entry.title | escape }}</span>
+      <span>{{ entry_title }}</span>
       <span class="course-state text-muted">발행 전</span>
     {% endif %}
   </li>

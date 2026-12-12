@@ -1,6 +1,7 @@
 ---
 title: "Chapter 8: 메모리 계층<스레드 수준 메모리>"
 date: 2026-06-13 10:30:00 +0900
+published: false
 categories: ["병렬 컴퓨팅 (CUDA)"]
 course_title: "CUDA 병렬 컴퓨팅"
 tags: ["CUDA", "CUDA 메모리 계층"]

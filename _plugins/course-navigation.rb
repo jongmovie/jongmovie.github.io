@@ -8,9 +8,11 @@ module CourseNavigation
       groups = Array(site.data['category_groups']).to_h { |title| [title, node(title)] }
       %w[초급 중급 고급].each { |level| find_path(groups.fetch('C++'), [level]) }
       courses = {}
+      numbered_courses = []
       Array(site.data['courses']).each do |settings|
         group_title, *path = settings.fetch('navigation')
         course = courses[settings.fetch('title')] = find_path(groups.fetch(group_title), path)
+        numbered_courses << course if settings['numbered_outline']
         Array(settings['outline']).each { |path| find_path(course, path) }
         Array(settings['lessons']).each do |lesson|
           course['children'] << node(lesson.fetch('title')).merge(
@@ -28,6 +30,13 @@ module CourseNavigation
         title = post.data['course_title']
         course = title ? (courses[title] ||= find_path(group, [title])) : group
         add_post(course, post)
+      end
+
+      numbered_courses.each do |course|
+        course['children'].each_with_index do |entry, index|
+          title = entry['title'].sub(/\A(?:Chapter \d+:|\d+(?:\.\d+)*\.?)\s+/, '')
+          entry['display_title'] = "#{index + 1}. #{title}"
+        end
       end
 
       site.data['course_navigation'] = groups.values
