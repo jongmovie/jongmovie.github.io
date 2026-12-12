@@ -1,7 +1,8 @@
 ---
 title: "이자율 모형 I · 01 | 기간구조와 이자율 모형이 필요한 이유"
 date: 2026-12-13 00:51:00 +0900
-categories: ["이자율 모형 I"]
+categories: ["이자율 모형"]
+course_title: "이자율 모형 I"
 tags: [서론, 이자율 기간구조, 할인계수, 채권옵션, Python]
 math: true
 series_id: interest-rate-models

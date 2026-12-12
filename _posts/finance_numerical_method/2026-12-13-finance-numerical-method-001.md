@@ -1,7 +1,8 @@
 ---
 title: "금융 수치해석 01 | 이항모형과 유럽형 옵션의 가격"
 date: 2026-12-13 00:37:00 +0900
-categories: ["Finance_Numercial_Method"]
+categories: ["수치해석"]
+course_title: "Finance_Numercial_Method"
 tags: [이항모형, CRR, "C++"]
 math: true
 series_id: finance-numerical-method

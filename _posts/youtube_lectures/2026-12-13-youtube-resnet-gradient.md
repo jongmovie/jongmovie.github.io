@@ -1,7 +1,8 @@
 ---
 title: "딥러닝 | ResNet의 건너뛰기 연결과 기울기"
 date: 2026-12-13 01:39:00 +0900
-categories: ["Deep Learning 101"]
+categories: ["AI"]
+course_title: "Deep Learning 101"
 tags: ["ResNet","역전파","기울기 소실","Python"]
 math: true
 series_id: youtube-lecture-notes

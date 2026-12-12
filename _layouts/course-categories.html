@@ -8,7 +8,6 @@ layout: page
     <details id="course-{{ course.title | slugify: 'pretty' | escape }}" class="course-card">
       <summary>
         <span class="course-title">{{ course.title | escape }}</span>
-        {% if course.level %}<span class="course-state text-muted">{{ course.level | escape }}</span>{% endif %}
       </summary>
       {% include course-body.html course=course %}
     </details>

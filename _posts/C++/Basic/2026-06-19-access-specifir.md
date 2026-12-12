@@ -1,7 +1,8 @@
 ---
 title: "클래스와 객체 3: 접근 지정자 및 인라인 함수"
 date: 2026-06-17 10:30:00 +0900
-categories: ["클래스와 객체"]
+categories: ["C++"]
+course_title: "클래스와 객체"
 tags: ["C++ 프로그래밍", "접근 지정자", "인라인 함수"]
 order: 3
 math: true

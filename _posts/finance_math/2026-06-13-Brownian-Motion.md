@@ -2,6 +2,7 @@
 title: "금융수학 2: 브라운 운동(Brownian Motion)"
 date: 2026-06-13 10:00:00 +0900
 categories: ["금융수학"]
+course_title: "금융수학"
 order: 2
 math: true
 course_path:

@@ -45,8 +45,7 @@
 }
 
 .course-navigation .course-source,
-.course-navigation .course-empty,
-.course-navigation .course-unit-link {
+.course-navigation .course-empty {
   margin-inline: 1rem;
 }
 

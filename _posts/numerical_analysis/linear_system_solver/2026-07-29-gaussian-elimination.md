@@ -2,6 +2,7 @@
 title: "선형 시스템 풀이1. 가우스 소거법"
 date: 2026-07-29 10:00:00 +0900
 categories: ["수치해석"]
+course_title: "수치해석"
 tags: ["수치해석", "가우스 소거법","gausian elimination"]
 order: 1
 math: true

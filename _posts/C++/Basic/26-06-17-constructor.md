@@ -1,7 +1,8 @@
 ---
 title: "클래스와 객체 2: 생성자 및 소멸자"
 date: 2026-06-17 10:30:00 +0900
-categories: ["클래스와 객체"]
+categories: ["C++"]
+course_title: "클래스와 객체"
 tags: ["C++ 프로그래밍", "클래스", "객체","생성자", "소멸자"]
 order: 2
 math: true

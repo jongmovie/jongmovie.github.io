@@ -2,6 +2,7 @@
 title: "금융수학 1: 확률과정(Stochastic Process)"
 date: 2026-06-12 10:00:00 +0900
 categories: ["금융수학"]
+course_title: "금융수학"
 order: 1
 math: true
 course_path:

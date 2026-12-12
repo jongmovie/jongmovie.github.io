@@ -1,7 +1,8 @@
 ---
 title: "이자율 모형 I · 02 | 제2절 2.1 일반균형모형"
 date: 2026-12-13 01:39:00 +0900
-categories: ["이자율 모형 I"]
+categories: ["이자율 모형"]
+course_title: "이자율 모형 I"
 tags: [일반균형모형, 이자율 기간구조, 위험의 시장가격, Vasicek, CIR]
 series_id: interest-rate-models
 series_index: 2

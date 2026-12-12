@@ -2,6 +2,7 @@
 title: "금융수학 3: 이토 적분(Ito Calculus)"
 date: 2026-06-14 10:20:00 +0900
 categories: ["금융수학"]
+course_title: "금융수학"
 order: 3
 math: true
 course_path:

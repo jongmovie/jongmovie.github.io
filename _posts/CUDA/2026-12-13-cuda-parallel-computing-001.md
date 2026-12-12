@@ -1,7 +1,8 @@
 ---
 title: "3.1 CUDA 프로그램의 구조 및 흐름"
 date: 2026-12-13 00:54:00 +0900
-categories: ["CUDA 병렬 컴퓨팅"]
+categories: ["병렬 컴퓨팅 (CUDA)"]
+course_title: "CUDA 병렬 컴퓨팅"
 tags: [CUDA, 호스트와 디바이스, 커널]
 series_id: cuda-parallel-computing
 series_index: 1
@@ -9,9 +10,7 @@ source_chapter: "3장 CUDA 프로그램의 기본 흐름"
 source_section: "3.1 CUDA 프로그램의 구조 및 흐름"
 source_pdf_start: 1
 source_pdf_end: 1
-course_path:
-- 3장. CUDA 프로그램의 기본 흐름
-- 3.1 CUDA 프로그램의 구조 및 흐름
+course_path: ["3.1 CUDA 프로그램의 구조 및 흐름"]
 ---
 
 ## 3장. CUDA 프로그램의 기본 흐름

@@ -5,10 +5,12 @@ module CourseNavigation
     priority :low
 
     def generate(site)
+      groups = Array(site.data['category_groups']).to_h { |title| [title, node(title)] }
+      %w[초급 중급 고급].each { |level| find_path(groups.fetch('C++'), [level]) }
       courses = {}
       Array(site.data['courses']).each do |settings|
-        course = courses[settings.fetch('title')] = node(settings.fetch('title'))
-        %w[level source_url].each { |key| course[key] = settings[key] }
+        group_title, *path = settings.fetch('navigation')
+        course = courses[settings.fetch('title')] = find_path(groups.fetch(group_title), path)
         Array(settings['outline']).each { |path| find_path(course, path) }
         Array(settings['lessons']).each do |lesson|
           course['children'] << node(lesson.fetch('title')).merge(
@@ -19,15 +21,17 @@ module CourseNavigation
       end
 
       site.posts.docs.sort_by { |post| [post.date, post.data['series_index'].to_i, post.path] }.each do |post|
-        title = Array(post.data['categories']).first
-        next unless title
+        group_title = Array(post.data['categories']).first
+        next unless group_title
 
-        course = courses[title] ||= node(title)
+        group = groups[group_title] ||= node(group_title)
+        title = post.data['course_title']
+        course = title ? (courses[title] ||= find_path(group, [title])) : group
         add_post(course, post)
       end
 
-      site.data['course_navigation'] = courses.values
-      site.data['course_navigation_by_title'] = courses
+      site.data['course_navigation'] = groups.values
+      site.data['course_navigation_by_title'] = groups
     end
 
     private
@@ -65,16 +69,6 @@ module CourseNavigation
       end
 
       entry['url'] = post.url
-      add_sections(entry, post.url, post.data['course_sections'])
-    end
-
-    def add_sections(entry, post_url, sections)
-      Array(sections).each do |section|
-        child = find_path(entry, [section.fetch('title')])
-        anchor = section['anchor']
-        child['url'] = "#{post_url}##{anchor}" if anchor
-        add_sections(child, post_url, section['children'])
-      end
     end
   end
 end

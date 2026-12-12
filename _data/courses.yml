@@ -29,63 +29,30 @@
     - 6.3 Implicit Schemes
   - - 편미분방정식
     - 6.4 Crank-Nicolson Method
+  navigation:
+  - 수치해석
+  - 금융 수치해석
 - title: CUDA 병렬 컴퓨팅
   outline:
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 3.1 CUDA 프로그램의 구조 및 흐름
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 3.2 CUDA 기초메모리 API
-    - 가. 디바이스 메모리 할당 — cudaMalloc()
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 3.2 CUDA 기초메모리 API
-    - 나. 디바이스 메모리 해제 — cudaFree()
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 3.2 CUDA 기초메모리 API
-    - 다. 디바이스 메모리 초기화 — cudaMemset()
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 3.2 CUDA 기초메모리 API
-    - 라. 에러 코드 확인 — cudaGetErrorName()
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 호스트-디바이스 메모리 데이터 복사 API
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - CUDA로 작성하는 벡터의 합 프로그램
-  - - 3장. CUDA 프로그램의 기본 흐름
-    - 3.4 CUDA 알고리즘의 성능 측정
-  - - 4장. CUDA 스레드 계층
-    - 4.1.2 CUDA 스레드 계층을 위한 내장 변수들
-  - - 4장. CUDA 스레드 계층
-    - 4.2 CUDA 스레드 구조와 커널 호출
-  - - 4장. CUDA 스레드 계층
-    - 4.3 큰 벡터에 대한 벡터 합 CUDA 프로그램 – 스레드 레이아웃
-  - - 5. 스레드 레이아웃과 인덱싱
-    - 5.2 스레드 인덱싱
-  - - 6장. CUDA 실행 모델
-    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
-    - 6.2.1 그리드 → GPU
-  - - 6장. CUDA 실행 모델
-    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
-    - 6.2.2 스레드 블록 → SM
-  - - 6장. CUDA 실행 모델
-    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
-    - 6.2.3 워프와 스레드
-  - - 6장. CUDA 실행 모델
-    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
-    - 6.2.4 무비용 문맥 교환
-  - - 6장. CUDA 실행 모델
-    - 6.2 CUDA 스레드 계층과 GPU 하드웨어
-    - 6.2.5 워프 분기
-  - - 6장. CUDA 실행 모델
-    - 6.3 메모리 접근 대기 시간 숨기기 전략
-  - - 6장. CUDA 실행 모델
-    - 6.4 GPU 정보 확인하기
-  - - 7장. 행렬 곱셈
-    - 7.1 스레드 레이아웃
-  - - 7장. 행렬 곱셈
-    - 7.2 스레드 인덱싱
-  - - 7장. 행렬 곱셈
-    - 7.3 행렬 C의 크기가 블록 최대 크기보다 작은 경우
-  - - 7장. 행렬 곱셈
-    - 7.4 행렬 C의 크기가 블록 최대 크기보다 큰 경우
+  - - 3.1 CUDA 프로그램의 구조 및 흐름
+  - - 3.2 CUDA 기초메모리 API
+  - - 호스트-디바이스 메모리 데이터 복사 API
+  - - CUDA로 작성하는 벡터의 합 프로그램
+  - - 3.4 CUDA 알고리즘의 성능 측정
+  - - 4.1.2 CUDA 스레드 계층을 위한 내장 변수들
+  - - 4.2 CUDA 스레드 구조와 커널 호출
+  - - 4.3 큰 벡터에 대한 벡터 합 CUDA 프로그램 – 스레드 레이아웃
+  - - 5.2 스레드 인덱싱
+  - - 6.2 CUDA 스레드 계층과 GPU 하드웨어
+  - - 6.3 메모리 접근 대기 시간 숨기기 전략
+  - - 6.4 GPU 정보 확인하기
+  - - 7.1 스레드 레이아웃
+  - - 7.2 스레드 인덱싱
+  - - 7.3 행렬 C의 크기가 블록 최대 크기보다 작은 경우
+  - - 7.4 행렬 C의 크기가 블록 최대 크기보다 큰 경우
+  navigation:
+  - 병렬 컴퓨팅 (CUDA)
+  - CUDA 병렬 컴퓨팅
 - title: 이자율 모형 I
   source_url: https://s-space.snu.ac.kr/handle/10371/174877
   outline:
@@ -190,6 +157,9 @@
     - 11.5. 정상분포와 다항식모형
   - - 제11절 기타 1요인 이자율모형
     - 11.6. 카오스를 생성하는 현물이자율모형
+  navigation:
+  - 이자율 모형
+  - 이자율 모형 I
 - title: 이자율 모형 II
   source_url: https://s-space.snu.ac.kr/handle/10371/176772
   outline:
@@ -284,152 +254,122 @@
   - - 제8절 선물옵션
     - 8.6. 어리어스왑과 어리어캪
   - - 제9절 BGM모형
+  navigation:
+  - 이자율 모형
+  - 이자율 모형 II
 - title: 이자율 모형 III
   source_url: https://s-space.snu.ac.kr/handle/10371/176773
   outline:
-  - - 제1부 수치적 기법들
-    - 제1절 국소근사법
-  - - 제1부 수치적 기법들
-    - 제1절 국소근사법
+  - - 제1절 국소근사법
+  - - 제1절 국소근사법
     - 1.1. Taylor근사
-  - - 제1부 수치적 기법들
-    - 제1절 국소근사법
+  - - 제1절 국소근사법
     - 1.2. Padé근사
-  - - 제1부 수치적 기법들
-    - 제2절 직교최소제곱추정
-  - - 제1부 수치적 기법들
-    - 제2절 직교최소제곱추정
+  - - 제2절 직교최소제곱추정
+  - - 제2절 직교최소제곱추정
     - 2.1. 직교멱함수
-  - - 제1부 수치적 기법들
-    - 제2절 직교최소제곱추정
+  - - 제2절 직교최소제곱추정
     - 2.2. 직교멱함수와 최소제곱추정
-  - - 제1부 수치적 기법들
-    - 제2절 직교최소제곱추정
+  - - 제2절 직교최소제곱추정
     - 2.3. Fourier근사
-  - - 제1부 수치적 기법들
-    - 제2절 직교최소제곱추정
+  - - 제2절 직교최소제곱추정
     - 2.4. 직교함수근사
-  - - 제1부 수치적 기법들
-    - 제2절 직교최소제곱추정
+  - - 제2절 직교최소제곱추정
     - 2.5. 미니맥스근사와 Chebyshev절약
-  - - 제1부 수치적 기법들
-    - 제3절 보간법
-  - - 제1부 수치적 기법들
-    - 제3절 보간법
+  - - 제3절 보간법
+  - - 제3절 보간법
     - 3.1. Lagrange보간법
-  - - 제1부 수치적 기법들
-    - 제3절 보간법
+  - - 제3절 보간법
     - 3.2. Hermite보간법
-  - - 제1부 수치적 기법들
-    - 제3절 보간법
+  - - 제3절 보간법
     - 3.3. 기수함수보간법
-  - - 제1부 수치적 기법들
-    - 제4절 Chebyshev보간법
-  - - 제1부 수치적 기법들
-    - 제4절 Chebyshev보간법
+  - - 제4절 Chebyshev보간법
+  - - 제4절 Chebyshev보간법
     - 4.1. Runge현상
-  - - 제1부 수치적 기법들
-    - 제4절 Chebyshev보간법
+  - - 제4절 Chebyshev보간법
     - 4.2. 보간오차
-  - - 제1부 수치적 기법들
-    - 제4절 Chebyshev보간법
+  - - 제4절 Chebyshev보간법
     - 4.3. Chebyshev회귀식
-  - - 제1부 수치적 기법들
-    - 제5절 스플라인
-  - - 제1부 수치적 기법들
-    - 제5절 스플라인
+  - - 제5절 스플라인
+  - - 제5절 스플라인
     - 5.1. 구분적 보간
-  - - 제1부 수치적 기법들
-    - 제5절 스플라인
+  - - 제5절 스플라인
     - 5.2. 스플라인함수
-  - - 제1부 수치적 기법들
-    - 제5절 스플라인
+  - - 제5절 스플라인
     - 5.3. 3차스플라인
-  - - 제1부 수치적 기법들
-    - 제5절 스플라인
+  - - 제5절 스플라인
     - 5.4. 스플라인의 오차
-  - - 제2부 이자율기간구조의 추정
-    - 제6절 이자율기간구조의 추정법
-  - - 제2부 이자율기간구조의 추정
-    - 제6절 이자율기간구조의 추정법
+  - - 제6절 이자율기간구조의 추정법
+  - - 제6절 이자율기간구조의 추정법
     - 6.1. 추정의 필요성과 중요성
-  - - 제2부 이자율기간구조의 추정
-    - 제6절 이자율기간구조의 추정법
+  - - 제6절 이자율기간구조의 추정법
     - 6.2. 통계적 접근법과 이론적 접근법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.1. 통계적 접근법의 기본
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.2. McCulloch법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.3. Houglet법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.4. Vasicek-Fong법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.5. Nelson-Siegel법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.6. Adams-Van Deventer법
-  - - 제2부 이자율기간구조의 추정
-    - 제7절 통계적 접근법
+  - - 제7절 통계적 접근법
     - 7.7. B-스플라인법
-  - - 제2부 이자율기간구조의 추정
-    - 제8절 이론적 방법 I
-  - - 제2부 이자율기간구조의 추정
-    - 제8절 이론적 방법 I
+  - - 제8절 이론적 방법 I
+  - - 제8절 이론적 방법 I
     - 8.1. 개관
-  - - 제2부 이자율기간구조의 추정
-    - 제8절 이론적 방법 I
+  - - 제8절 이론적 방법 I
     - 8.2. 확률미분방정식의 수치해법
-  - - 제2부 이자율기간구조의 추정
-    - 제8절 이론적 방법 I
+  - - 제8절 이론적 방법 I
     - 8.3. GMM에 의한 모수추정
-  - - 제2부 이자율기간구조의 추정
-    - 제8절 이론적 방법 I
+  - - 제8절 이론적 방법 I
     - 8.4. 최우추정법과 준최우추정법
-  - - 제2부 이자율기간구조의 추정
-    - 제9절 이론적 방법 II
-  - - 제2부 이자율기간구조의 추정
-    - 제9절 이론적 방법 II
+  - - 제9절 이론적 방법 II
+  - - 제9절 이론적 방법 II
     - 9.1. Pedersen법
-  - - 제2부 이자율기간구조의 추정
-    - 제9절 이론적 방법 II
+  - - 제9절 이론적 방법 II
     - 9.2. Aït-Sahalia법
-  - - 제2부 이자율기간구조의 추정
-    - 제9절 이론적 방법 II
+  - - 제9절 이론적 방법 II
     - 9.3. Egorov-Li-Xu법
-  - - 제2부 이자율기간구조의 추정
-    - 제9절 이론적 방법 II
+  - - 제9절 이론적 방법 II
     - 9.4. 스펙트럴 일반화 적률법
-  - - 제2부 이자율기간구조의 추정
-    - 제9절 이론적 방법 II
+  - - 제9절 이론적 방법 II
     - 9.5. 아핀함수와 스펙트럴 일반화 적률법
-  - - 제2부 이자율기간구조의 추정
-    - 제10절 효율적률법
+  - - 제10절 효율적률법
+  navigation:
+  - 이자율 모형
+  - 이자율 모형 III
 - title: 인공신경망기초
   playlist_id: PLfGJDDf2OqlSAL9kE4FvT_rG4DH_8S4AQ
   source_url: https://www.youtube.com/playlist?list=PLfGJDDf2OqlSAL9kE4FvT_rG4DH_8S4AQ
   lessons:
   - id: I5r3BZDdAlg
     title: '[Neural Network 13] 제한된 볼츠만 머신 (Restricted Boltzmann Machine, RBM) 이론 및 실습영상입니다'
+  navigation:
+  - AI
+  - 인공신경망
 - title: Deep Learning 101
   playlist_id: PLfGJDDf2OqlQkHqKB7uonQGeNRfUo_TMe
   source_url: https://www.youtube.com/playlist?list=PLfGJDDf2OqlQkHqKB7uonQGeNRfUo_TMe
   lessons:
   - id: Yf_-bj2Zaq4
     title: '[Deep Learning 101] ResNet 잔차신경망이란? (feat.기울기소실문제)'
+  navigation:
+  - AI
+  - 딥러닝
 - title: 수치컴퓨팅및 GPU프로그래밍
   playlist_id: PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L
   source_url: https://www.youtube.com/playlist?list=PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L
   lessons:
   - id: A9plk9Uw3p4
     title: '1-1: Introduction to CSEG437'
+  navigation:
+  - 병렬 컴퓨팅 (CUDA)
+  - 수치컴퓨팅및 GPU프로그래밍
 - title: C++ 기초 문법
   playlist_id: PLWKwcHKTXy5RSvmpWyWAG9kWMEqI2AYjn
   source_url: https://www.youtube.com/playlist?list=PLWKwcHKTXy5RSvmpWyWAG9kWMEqI2AYjn
@@ -437,6 +377,10 @@
   - id: pjhPBHbweaY
     title: 프로그래밍 학습이 어려운 이유 | 코딩 기초
   level: 초급
+  navigation:
+  - C++
+  - 초급
+  - C++ 기초 문법
 - title: C++ 고급 알고리즘/자료구조
   playlist_id: PLWKwcHKTXy5SDbr6YuHIXpXeoybLCwX1e
   source_url: https://www.youtube.com/playlist?list=PLWKwcHKTXy5SDbr6YuHIXpXeoybLCwX1e
@@ -444,36 +388,55 @@
   - id: X-pZhNDLayg
     title: 시간복잡도·공간복잡도 | C++ 알고리즘 기초
   level: 고급
+  navigation:
+  - C++
+  - 고급
+  - C++ 고급 알고리즘/자료구조
 - title: Black Scholes - Sliced and Diced
   playlist_id: PLS3zAvd8Oxey3aBAZuglIpQYWhQSH0VTc
   source_url: https://www.youtube.com/playlist?list=PLS3zAvd8Oxey3aBAZuglIpQYWhQSH0VTc
   lessons:
   - id: -qa2B_sCpZQ
     title: Black Scholes PDE Derivation using Delta Hedging
+  navigation:
+  - 금융수학
+  - Black Scholes - Sliced and Diced
 - title: 'Volatility Surface: Local and Stochastic Volatility models'
   playlist_id: PLS3zAvd8OxexdeTQhhClK_jTGikAK0PJV
   source_url: https://www.youtube.com/playlist?list=PLS3zAvd8OxexdeTQhhClK_jTGikAK0PJV
   lessons:
   - id: Z2Iz4Fg6UUg
     title: 'Local Volatility Model: Dupire PDE and Valuation/Pricing PDE Derivations and Comparisons'
+  navigation:
+  - 금융수학
+  - 'Volatility Surface: Local and Stochastic Volatility models'
 - title: 'Stochastic Calculus: PDEs/Particles view'
   playlist_id: PLS3zAvd8OxezhMZKhpVymBTrEDlKb1MmB
   source_url: https://www.youtube.com/playlist?list=PLS3zAvd8OxezhMZKhpVymBTrEDlKb1MmB
   lessons:
   - id: P9qar8mv3Tk
     title: Diffusion Equation - Derivation and Explanation using Brownian
+  navigation:
+  - 금융수학
+  - 'Stochastic Calculus: PDEs/Particles view'
 - title: '[강의] 멀티코어프로그래밍 - 실습'
   playlist_id: PLBrGAFAIyf5rM7V7KZo2XJ2TGBx2fO_BL
   source_url: https://www.youtube.com/playlist?list=PLBrGAFAIyf5rM7V7KZo2XJ2TGBx2fO_BL
   lessons:
   - id: DBFuaaJWeP8
     title: '[MP] Lab 1-1. Hello OpenMP! (문제설명)'
+  navigation:
+  - 병렬 컴퓨팅 (CUDA)
+  - '[강의] 멀티코어프로그래밍 - 실습'
 - title: '[Course] Multi-core Programming - (강의)멀티코어 프로그래밍'
   playlist_id: PLBrGAFAIyf5pp3QNigbh2hRU5EUD0crgI
   source_url: https://www.youtube.com/playlist?list=PLBrGAFAIyf5pp3QNigbh2hRU5EUD0crgI
   lessons:
   - id: si3B4mYVWrE
     title: '[Winter school 2019] Week #1-2. Introduction to parallel computing (Part 1) [한국어/KOR]'
+  navigation:
+  - 병렬 컴퓨팅 (CUDA)
+  - '[Course] Multi-core Programming - (강의)멀티코어 프로그래밍'
 - title: 🚫 C++에서 절대 쓰지마라!
   playlist_id: PLrj92cHmwIMfantOAVKAaYQmGRnZhxt1n
   source_url: https://www.youtube.com/playlist?list=PLrj92cHmwIMfantOAVKAaYQmGRnZhxt1n
@@ -481,6 +444,10 @@
   - id: U9_RQBQrV2M
     title: 'C++ 역사상 최악의 설계? vector bool의 진실 | 표준위원회도 ‘망했다’고 인정한 그 놈… vector bool 해부 | Proxy객체 | C++에서 절대 쓰지마라 #1'
   level: 고급
+  navigation:
+  - C++
+  - 고급
+  - 🚫 C++에서 절대 쓰지마라!
 - title: 🤡 CPU가 행복해지는 코드 만들기
   playlist_id: PLrj92cHmwIMe4WtWVccpT1erXKUGQvIjf
   source_url: https://www.youtube.com/playlist?list=PLrj92cHmwIMe4WtWVccpT1erXKUGQvIjf
@@ -488,6 +455,10 @@
   - id: H6CVXB6U0Yw
     title: '초보도 이해하는 메모리 단편화(Fragmentation) | 메모리 단편화가 프로그램을 망친다?! | C언어 필수 상식: 메모리 단편화 5분 만에 이해하기'
   level: 고급
+  navigation:
+  - C++
+  - 고급
+  - 🤡 CPU가 행복해지는 코드 만들기
 - title: Modern C++ 강의
   playlist_id: PLomnm9OqaUWk_ZdDGhp0JWY32LscjpCrd
   source_url: https://www.youtube.com/playlist?list=PLomnm9OqaUWk_ZdDGhp0JWY32LscjpCrd
@@ -495,6 +466,10 @@
   - id: g2sD7ooKCZY
     title: 1. [Modern C++] Introduction
   level: 중급
+  navigation:
+  - C++
+  - 중급
+  - Modern C++ 강의
 - title: You Can C++ (Basic)
   playlist_id: PLXTCrLP134b71o73YJVaYSrL2OQSYJlX-
   source_url: https://www.youtube.com/playlist?list=PLXTCrLP134b71o73YJVaYSrL2OQSYJlX-
@@ -502,6 +477,10 @@
   - id: nGfmwtkksm8
     title: '[OOP 1강] You Can C++ | Makefile, Shell Script (셸 스크립트), I/O (표준 입출력)'
   level: 초급
+  navigation:
+  - C++
+  - 초급
+  - You Can C++ (Basic)
 - title: QuantLib Python 강의
   channel: '@dk_consulting'
   source_url: https://www.youtube.com/@dk_consulting
@@ -532,3 +511,24 @@
     title: 9. Equity Option (European, American, Bermudan, Digital Option)
   - id: j7cgKCUr76Y
     title: 10. Monte-Carlo Simulation을 이용한 옵션 프라이싱
+  navigation:
+  - 금융수학
+  - QuantLib Python 강의
+- title: 클래스와 객체
+  navigation:
+  - C++
+  - 초급
+  - 클래스와 객체
+- title: Modern C++
+  navigation:
+  - C++
+  - 중급
+  - Modern C++
+- title: 수치해석
+  navigation:
+  - 수치해석
+  - 수치해석 기초
+- title: 금융수학
+  navigation:
+  - 금융수학
+  - 금융수학 기초

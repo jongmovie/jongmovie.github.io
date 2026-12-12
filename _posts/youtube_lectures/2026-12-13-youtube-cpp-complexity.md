@@ -1,7 +1,8 @@
 ---
 title: "C++ 고급 알고리즘 | 시간복잡도와 공간복잡도"
 date: 2026-12-13 01:39:00 +0900
-categories: ["C++ 고급 알고리즘/자료구조"]
+categories: ["C++"]
+course_title: "C++ 고급 알고리즘/자료구조"
 tags: ["유튜브 강의","C++","시간복잡도","공간복잡도"]
 math: true
 series_id: youtube-lecture-notes

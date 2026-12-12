@@ -3,16 +3,13 @@
 <ul class="course-entries">
   {% for entry in entries %}
   <li>
-    {% if entry.children.size > 0 %}
+    {% if entry.url %}
+      <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+    {% elsif entry.children.size > 0 %}
       <details class="course-branch">
         <summary>{{ entry.title | escape }}</summary>
-        {% if entry.url %}
-          <a class="course-unit-link" href="{{ entry.url | relative_url }}">이 단원 읽기</a>
-        {% endif %}
         {% include course-entries.html entries=entry.children %}
       </details>
-    {% elsif entry.url %}
-      <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
     {% elsif entry.source_url %}
       <a href="{{ entry.source_url | escape }}">{{ entry.title | escape }}</a>
       <span class="course-state text-muted">원본 영상</span>
