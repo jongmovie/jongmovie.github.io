@@ -39,6 +39,7 @@ module CourseNavigation
         end
       end
 
+      add_post_navigation(courses, site.posts.docs)
       site.data['course_navigation'] = groups.values
       site.data['course_navigation_by_title'] = groups
     end
@@ -78,6 +79,22 @@ module CourseNavigation
       end
 
       entry['url'] = post.url
+    end
+
+    def add_post_navigation(courses, posts)
+      posts_by_url = posts.to_h { |post| [post.url, post.data] }
+      courses.each_value do |course|
+        post_urls(course['children']).each_cons(2) do |previous_url, next_url|
+          previous = posts_by_url.fetch(previous_url)
+          following = posts_by_url.fetch(next_url)
+          previous['course_next_post'] = { 'url' => next_url, 'title' => following.fetch('title') }
+          following['course_previous_post'] = { 'url' => previous_url, 'title' => previous.fetch('title') }
+        end
+      end
+    end
+
+    def post_urls(entries)
+      entries.flat_map { |entry| [entry['url'], *post_urls(entry['children'])].compact }
     end
   end
 end

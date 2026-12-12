@@ -1,0 +1,27 @@
+{% assign previous = page.course_previous_post %}
+{% assign following = page.course_next_post %}
+
+{% if previous or following %}
+  <nav class="post-navigation d-flex justify-content-between" aria-label="연재 글 탐색">
+    {% if previous %}
+      <a
+        href="{{ previous.url | relative_url }}"
+        class="btn btn-outline-primary flex-grow-1"
+        rel="prev"
+        aria-label="{{ site.data.locales[include.lang].post.button.previous | escape }}"
+      >
+        <p>{{ previous.title | escape }}</p>
+      </a>
+    {% endif %}
+    {% if following %}
+      <a
+        href="{{ following.url | relative_url }}"
+        class="btn btn-outline-primary flex-grow-1"
+        rel="next"
+        aria-label="{{ site.data.locales[include.lang].post.button.next | escape }}"
+      >
+        <p>{{ following.title | escape }}</p>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}
