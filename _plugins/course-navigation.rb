@@ -12,6 +12,7 @@ module CourseNavigation
       Array(site.data['courses']).each do |settings|
         group_title, *path = settings.fetch('navigation')
         course = courses[settings.fetch('title')] = find_path(groups.fetch(group_title), path)
+        course['hide_from_navigation'] = true if settings['hide_from_navigation']
         numbered_courses << course if settings['numbered_outline']
         Array(settings['outline']).each { |path| find_path(course, path) }
         Array(settings['lessons']).each do |lesson|
@@ -40,6 +41,7 @@ module CourseNavigation
       end
 
       add_post_navigation(courses, site.posts.docs)
+      groups.each_value { |group| hide_course_entries(group) }
       site.data['course_navigation'] = groups.values
       site.data['course_navigation_by_title'] = groups
     end
@@ -48,6 +50,11 @@ module CourseNavigation
 
     def node(title)
       { 'title' => title, 'children' => [] }
+    end
+
+    def hide_course_entries(node)
+      node['children'].reject! { |child| child['hide_from_navigation'] }
+      node['children'].each { |child| hide_course_entries(child) }
     end
 
     def find_path(parent, parts)

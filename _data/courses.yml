@@ -364,10 +364,12 @@
   - 중급
   - Modern C++
 - title: 수치해석
+  hide_from_navigation: true
   navigation:
   - 수치해석
   - 수치해석 기초
 - title: 금융수학
+  hide_from_navigation: true
   navigation:
   - 금융수학
   - 금융수학 기초
