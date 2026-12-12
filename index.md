@@ -1,5 +1,6 @@
 ---
 layout: page
+title: "금융수학·수치해석·C++·CUDA"
 ---
 
 <h2>Education</h2>

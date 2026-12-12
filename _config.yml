@@ -18,8 +18,8 @@ title: Jong_Movie
 tagline: Financial Mathematics, Numerical Analysis, Scientific Computing, C++, CUDA, Python
 
 description: >-
-  Financial Mathematics, Numerical Analysis, Scientific Computing, C++, CUDA, Python
-  공부 기록을 정리하는 개인 기술 블로그입니다.
+  이종민의 금융수학·수치해석·과학계산 학습 블로그입니다.
+  이자율 모형과 금융 수치해석, C++·CUDA 병렬 컴퓨팅을 수식과 코드 예제로 정리합니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
