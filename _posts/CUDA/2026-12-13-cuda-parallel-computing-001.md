@@ -2,7 +2,7 @@
 title: "CUDA 병렬 컴퓨팅 01 | 호스트와 디바이스 사이의 데이터 흐름"
 date: 2026-12-13 00:54:00 +0900
 categories: ["CUDA 병렬 컴퓨팅"]
-tags: [CUDA, 호스트와 디바이스, 커널, Python]
+tags: [CUDA, 호스트와 디바이스, 커널, "CUDA C++"]
 math: true
 series_id: cuda-parallel-computing
 series_index: 1
@@ -36,56 +36,114 @@ $$
 
 길이 $N$인 배열을 모두 처리하려면 $G=\lceil N/L\rceil$개의 블록이 필요하다. $N=1000$, $L=128$이면 $G=8$이고 전체 스레드는 1,024개이다. 배열 인덱스는 0부터 999까지이므로, 인덱스가 1,000 이상인 24개 스레드는 메모리를 읽거나 쓰지 않고 종료해야 한다.
 
-## Python으로 실행하기
+## CUDA C++로 실행하기
 
-Python에서는 Numba의 CUDA API로 동일한 데이터 흐름을 작성할 수 있다. NVIDIA GPU와 호환 CUDA 드라이버·툴킷이 있는 환경에서 일반 실행을 사용한다. GPU가 없는 환경에서는 `NUMBA_ENABLE_CUDASIM=1`로 인덱스와 결과를 검산할 수 있다. 시뮬레이터 실행 시간은 GPU 성능을 측정하는 데 사용하지 않는다.
+호스트 배열은 `std::vector<float>`로 만들고, 디바이스 배열은 `cudaMalloc`으로 할당한다. 각 배열의 크기는 원소 수에 `sizeof(float)`를 곱한 바이트 수이다. `cudaMemcpy`의 마지막 인자로 복사 방향을 지정한다. 입력 두 개는 `cudaMemcpyHostToDevice`로 복사하고 결과는 `cudaMemcpyDeviceToHost`로 가져온다.
+
+다음 코드를 `vector_add.cu`로 저장한다. 빌드에는 NVIDIA CUDA Toolkit이 필요하고, 실행에는 호환 NVIDIA GPU와 드라이버가 필요하다.
 
 ```bash
-python -m pip install "numba==0.68.1" numpy
-NUMBA_ENABLE_CUDASIM=1 python vector_add.py
+nvcc -std=c++17 vector_add.cu -o vector_add
+./vector_add
 ```
 
-```python
-import numpy as np
-from numba import cuda
+```cpp
+#include <cuda_runtime.h>
 
+#include <cstddef>
+#include <exception>
+#include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
-@cuda.jit
-def add_vectors(device_a, device_b, device_result):
-    i = cuda.grid(1)
-    if i < device_result.size:
-        device_result[i] = device_a[i] + device_b[i]
+void check_cuda(cudaError_t status, const char* operation) {
+    if (status != cudaSuccess) {
+        throw std::runtime_error(
+            std::string(operation) + ": " + cudaGetErrorString(status)
+        );
+    }
+}
 
+struct DeviceDeleter {
+    void operator()(float* ptr) const noexcept {
+        cudaFree(ptr);
+    }
+};
 
-def main():
-    n = 1_000
-    threads_per_block = 128
-    blocks = (n + threads_per_block - 1) // threads_per_block
+using DeviceBuffer = std::unique_ptr<float, DeviceDeleter>;
 
-    a = np.arange(n, dtype=np.float32)
-    b = 2 * a + 1
+DeviceBuffer allocate_device_buffer(std::size_t bytes) {
+    void* ptr = nullptr;
+    check_cuda(cudaMalloc(&ptr, bytes), "cudaMalloc");
+    return DeviceBuffer(static_cast<float*>(ptr));
+}
 
-    device_a = cuda.to_device(a)
-    device_b = cuda.to_device(b)
-    device_result = cuda.device_array_like(a)
+__global__ void add_vectors(const float* a, const float* b, float* result, int n) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) {
+        result[i] = a[i] + b[i];
+    }
+}
 
-    add_vectors[blocks, threads_per_block](device_a, device_b, device_result)
-    result = device_result.copy_to_host()
-    np.testing.assert_array_equal(result, a + b)
+int main() {
+    try {
+        constexpr int n = 1'000;
+        constexpr int threads_per_block = 128;
+        constexpr int blocks = (n + threads_per_block - 1) / threads_per_block;
+        constexpr std::size_t bytes = n * sizeof(float);
 
-    print(f"블록 수 = {blocks}, 실행 스레드 수 = {blocks * threads_per_block}")
-    print(f"첫 원소 = {result[0]:.0f}, 마지막 원소 = {result[-1]:.0f}")
+        std::vector<float> a(n), b(n), result(n);
+        for (int i = 0; i < n; ++i) {
+            a[i] = static_cast<float>(i);
+            b[i] = 2.0f * a[i] + 1.0f;
+        }
 
+        auto device_a = allocate_device_buffer(bytes);
+        auto device_b = allocate_device_buffer(bytes);
+        auto device_result = allocate_device_buffer(bytes);
 
-if __name__ == "__main__":
-    main()
+        check_cuda(cudaMemcpy(device_a.get(), a.data(), bytes, cudaMemcpyHostToDevice),
+                   "copy a to device");
+        check_cuda(cudaMemcpy(device_b.get(), b.data(), bytes, cudaMemcpyHostToDevice),
+                   "copy b to device");
+
+        add_vectors<<<blocks, threads_per_block>>>(
+            device_a.get(), device_b.get(), device_result.get(), n
+        );
+        check_cuda(cudaGetLastError(), "launch add_vectors");
+        check_cuda(cudaDeviceSynchronize(), "execute add_vectors");
+
+        check_cuda(cudaMemcpy(result.data(), device_result.get(), bytes, cudaMemcpyDeviceToHost),
+                   "copy result to host");
+
+        for (int i = 0; i < n; ++i) {
+            if (result[i] != a[i] + b[i]) {
+                throw std::runtime_error("Result mismatch at index " + std::to_string(i));
+            }
+        }
+
+        std::cout << "Blocks = " << blocks
+                  << ", launched threads = " << blocks * threads_per_block << '\n';
+        std::cout << "First = " << result.front()
+                  << ", last = " << result.back() << '\n';
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << '\n';
+        return 1;
+    }
+}
 ```
+
+`__global__`로 선언한 함수는 호스트 코드에서 `<<<blocks, threads_per_block>>>` 문법으로 실행한다. 커널 안의 `blockIdx.x * blockDim.x + threadIdx.x`는 위에서 구한 전역 인덱스 식이다. `i < n`인 경우에만 배열에 접근하므로 입력 범위를 벗어난 24개 스레드는 아무 원소도 읽거나 쓰지 않는다.
+
+커널 실행 요청이 반환된 시점에 GPU 계산은 진행 중일 수 있다. `cudaGetLastError()`로 실행 요청의 오류를 확인하고, `cudaDeviceSynchronize()`로 계산 완료를 기다리며 실행 중 오류를 확인한다. 결과를 호스트로 가져온 다음 모든 원소를 CPU 계산값과 비교한다. 디바이스 포인터를 관리하는 `std::unique_ptr`는 스코프가 끝나면 `cudaFree`를 호출한다.
+
+예제에서 $a_i=i$, $b_i=2i+1$이므로 $c_i=3i+1$이다. 예상 출력은 다음과 같다.
 
 ```text
-블록 수 = 8, 실행 스레드 수 = 1024
-첫 원소 = 1, 마지막 원소 = 2998
+Blocks = 8, launched threads = 1024
+First = 1, last = 2998
 ```
 
-`cuda.grid(1)`은 1차원 실행에서 위의 $bL+\ell$을 계산한다. 기본 스트림에서 결과를 호스트로 복사하는 호출은 복사가 완료된 배열을 반환한다. 이 예제에서는 CPU 측 검산을 위해 마지막에 한 번만 복사한다. 후속 커널도 이 배열을 사용한다면 결과를 디바이스에 둔 채 다음 커널에 넘길 수 있다.
-
-**자료 범위** · 《3장(수정본)》 PDF 1쪽, 3.1 「CUDA 프로그램의 구조 및 흐름」. 벡터 합과 Python 코드는 데이터 흐름을 확인하기 위한 예제이다.
+**자료 범위** · 《3장(수정본)》 PDF 1쪽, 3.1 「CUDA 프로그램의 구조 및 흐름」. 벡터 합과 CUDA C++ 코드는 데이터 흐름을 확인하기 위한 예제이다.
