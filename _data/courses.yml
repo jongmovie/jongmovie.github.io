@@ -349,7 +349,7 @@
   source_url: https://www.youtube.com/playlist?list=PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L
   lessons:
   - id: A9plk9Uw3p4
-    title: "1단원. 수치컴퓨팅과 GPU 프로그래밍 소개"
+    title: "1단원"
   navigation:
   - 병렬 컴퓨팅 (CUDA)
   - 수치컴퓨팅및 GPU프로그래밍
