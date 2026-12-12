@@ -6,7 +6,7 @@ course_title: "수치컴퓨팅및 GPU프로그래밍"
 course_unit: "1-1: Introduction to CSEG437"
 tags: [수치컴퓨팅, GPU 프로그래밍, OpenCL, 부동소수점]
 series_id: youtube-lecture-notes
-series_index: 5
+series_index: 1
 source_channel: "서강대학교 AI중심대학사업단"
 source_playlist_id: "PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L"
 source_video_id: "A9plk9Uw3p4"
@@ -40,3 +40,63 @@ source_video_url: "https://www.youtube.com/watch?v=A9plk9Uw3p4"
 | 일기예보 사례와 GPU를 연결하는 이유 | [10:05](https://www.youtube.com/watch?v=A9plk9Uw3p4&t=605s) |
 | OpenCL 실습 계획과 대상 장치 | [11:17](https://www.youtube.com/watch?v=A9plk9Uw3p4&t=677s) |
 | 선형방정식, 미분방정식과 이후 학습 주제 | [20:41](https://www.youtube.com/watch?v=A9plk9Uw3p4&t=1241s) |
+
+## CUDA C++ 실습 | 0.2의 FP32 표현 확인
+
+영상에서 다룬 0.2를 CUDA C++의 `float`로 저장하고 CPU와 GPU에서 같은 비트 패턴을 읽어 본다. GPU는 한 블록의 한 스레드에서 `__float_as_uint`로 비트를 읽는다. `cudaMemcpy`로 그 결과를 호스트에 가져와 CPU에서 읽은 값과 비교한다.
+
+```cpp
+#include <cuda_runtime.h>
+
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+void check(cudaError_t status)
+{
+    if (status != cudaSuccess) {
+        std::fprintf(stderr, "%s\n", cudaGetErrorString(status));
+        std::exit(EXIT_FAILURE);
+    }
+}
+
+__global__ void read_float_bits(float value, unsigned int* bits)
+{
+    *bits = __float_as_uint(value);
+}
+
+int main()
+{
+    const float value = 0.2f;
+    std::uint32_t cpu_bits;
+    static_assert(sizeof(cpu_bits) == sizeof(value));
+    std::memcpy(&cpu_bits, &value, sizeof(cpu_bits));
+
+    unsigned int* device_bits = nullptr;
+    check(cudaMalloc(&device_bits, sizeof(*device_bits)));
+    read_float_bits<<<1, 1>>>(value, device_bits);
+    check(cudaGetLastError());
+
+    unsigned int gpu_bits = 0;
+    check(cudaMemcpy(&gpu_bits, device_bits, sizeof(gpu_bits), cudaMemcpyDeviceToHost));
+    check(cudaFree(device_bits));
+
+    std::printf("CPU: 0x%08x\nGPU: 0x%08x\n",
+                static_cast<unsigned int>(cpu_bits), gpu_bits);
+    return cpu_bits == gpu_bits ? EXIT_SUCCESS : EXIT_FAILURE;
+}
+```
+
+파일을 `fp32_bits.cu`로 저장하고 빌드한다.
+
+```bash
+nvcc -std=c++17 fp32_bits.cu -o fp32_bits
+./fp32_bits
+```
+
+0.2를 가장 가까운 IEEE 754 단정밀도 값으로 반올림하면 비트 패턴은 `0x3e4ccccd`이다. CPU 기준값과 CUDA C++ 빌드를 확인했다. GPU의 예상 결과도 같은 패턴이며, 이 환경에서는 CUDA 드라이버와 런타임 버전이 맞지 않아 커널 실행을 확인하지 못했다.
+
+## 최신 이론·기술 보충 | 연산의 반올림
+
+같은 FP32 값을 저장해도 계산 결과는 연산을 어떻게 묶느냐에 따라 달라질 수 있다. NVIDIA의 CUDA 13.2 가이드에서는 곱셈과 덧셈을 하나로 수행하는 FMA가 결과를 한 번 반올림한다고 설명한다. 두 연산을 별도로 수행하면 각각 반올림하므로, CPU와 GPU의 수치 결과를 비교할 때는 자료형과 함께 FMA 사용 여부도 확인한다. [NVIDIA CUDA 13.2 Programming Guide — Fused Multiply-Add](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-programming-guide/05-appendices/mathematical-functions.html#fused-multiply-add-fma)
