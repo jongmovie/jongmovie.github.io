@@ -33,7 +33,7 @@ jobs:
               raise SystemExit("Playlist did not return the four verified initial videos in order.")
           chapters = {}
           for position, item in enumerate(entries, 1):
-              match = re.match(r"(\\d+)\\s*[-.]\\s*(\\d+)", item.get("title") or "")
+              match = re.match(r"(\d+)\s*[-.]\s*(\d+)", item.get("title") or "")
               if match:
                   chapters.setdefault(int(match[1]), []).append({
                       "position": position, "id": item["id"], "title": item["title"]
@@ -42,7 +42,7 @@ jobs:
               print(f"Unit {number}: {len(videos)} video(s)")
           if 2 not in chapters:
               raise SystemExit("No verified videos matched unit 2.")
-          print(json.dumps(chapters[2], ensure_ascii=False))
+          print(json.dumps(chapters, ensure_ascii=False))
           with open("unit2-first.txt", "w", encoding="utf-8") as target:
               target.write(chapters[2][0]["id"])
           PY
