@@ -2,6 +2,9 @@
   "playlist_id": "PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L",
   "playlist_url": "https://www.youtube.com/playlist?list=PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L",
   "captured_at_utc": "2026-12-13T11:29:13Z",
+  "omitted_units": [
+    8
+  ],
   "videos": [
     {
       "position": 1,
