@@ -1,6 +1,6 @@
 """Transcribe an available lecture audio or video file to a timed SRT locally.
 
-Install: python -m pip install faster-whisper==1.2.1
+Install: python -m pip install faster-whisper==1.2.1 av==16.1.0
 Example: python cseg437_transcribe.py lesson.mp4 Q8aMxQrekck.srt
 """
 
