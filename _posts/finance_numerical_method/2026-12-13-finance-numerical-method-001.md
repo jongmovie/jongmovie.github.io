@@ -1,132 +1,134 @@
 ---
-title: "금융 수치해석 01 | 이항모형과 유럽형 옵션의 가격"
-date: 2026-12-13 00:37:00 +0900
+title: "1.1 프로그램 뼈대"
+date: 2026-12-13 20:16:35 +0900
 categories: ["수치해석"]
-course_title: "Finance_Numercial_Method"
+course_title: "Numerical Methods in Finance with C++"
+course_path: ["1장 이항 가격평가기", "1.1 프로그램 뼈대"]
 tags: [이항모형, CRR, "C++"]
 math: true
 series_id: finance-numerical-method
 series_index: 1
+source_book: "Numerical Methods in Finance with C++"
+source_chapter: "1. Binomial pricer"
+source_section_id: "1.1"
+source_section: "Program shell"
+source_print_start: 1
+source_print_end: 4
 source_pdf_start: 1
-source_pdf_end: 2
-source_section: "도입 및 방법 1. 하나의 main 함수에 코드를 구현한다."
-course_path:
-- 이항모형
-- 이항모형과 유럽형 옵션의 가격
-course_sections:
-- title: 방법 1. 하나의 main 함수에 코드를 구현한다
-  anchor: method-1
+source_pdf_end: 4
 ---
 
-이항 모델에서 자산의 가격은 이산적인 시간 스텝 $n=0,1,2,\ldots$로 변화한다.
+## 1장 이항 가격평가기
 
-주식의 가격이 각 단계에 대해서 랜덤하게 $1+U$만큼 오르거나 $1+D$만큼 내려가는 주식이 있다고 하자. 이 주식의 초기 가격은 $S(0)$이다. 결과적으로 그 주식 가격은 다음과 같다.
-
-$$
-S(n,i)=S(0)(1+U)^i(1+D)^{n-i}
-$$
-
-이항 트리에서 $n$은 단계이고 $i$는 노드이다. $(n\ge i\ge 0)$
-
-![PDF 1쪽의 이항 트리](/assets/img/finance-numerical-method/001-binomial-tree.png)
-
-여기서 기초자산 초기 가격 $S(0)>0$이어야 하고 $U>D>-1$이어야 한다. 또한 매 시점마다 $1+R$의 비율로 증가하는 무위험 자산인 money market 계좌가 존재한다. 이 모델은 $D<R<U$일 때 차익거래가 발생하지 않는다.
-
-이항 모형 내에서 만기가 $N$이고 payoff가 $h(S(N,i))$인 유럽형 옵션의 각 단계 $n$과 노드 $i$에서 가격 $H(n,i)$는 Cox–Ross–Rubinstein(CRR) 절차를 사용하여 계산할 수 있으며, 이는 후방 유도법(backward induction)을 통해 진행된다.
+이항모형에서 자산 가격은 이산적인 시점 $n=0,1,2,\ldots$에 움직인다. 주가의 초기 현물가격을 $S(0)$이라고 하자. 매 시점 주가는 독립적으로 $1+U$배로 상승하거나 $1+D$배로 하락한다. 따라서 $n$번 중 $i$번 상승한 노드의 주가는 다음과 같다.
 
 $$
-H(N,i)=h(S(N,i)),
-\qquad \text{for each node } i=0,1,\ldots,N.
+S(n,i)=S(0)(1+U)^i(1+D)^{n-i},
+\qquad n\ge i\ge 0.
 $$
 
-만약 특정 시점 $n=0,1,\ldots,N-1$에 각 노드 $i=0,1,\ldots,n+1$에서 $H(n+1,i)$가 알려져 있다면
+같은 횟수만큼 상승하고 하락한 경로들은 한 노드에서 다시 만난다. 아래 이항 트리에서 각 노드는 다음 시점의 오른쪽 위 $i+1$ 노드와 오른쪽 아래 $i$ 노드로 이어진다.
+
+![이항 트리. 시점 n의 노드 i에서 다음 시점의 노드 i와 i+1로 이어진다.](/assets/img/finance-numerical-method/001-binomial-tree.png)
+
+식 (1.1)의 이항 트리를 다시 그렸다.
+
+$S(0)>0$이고 $U>D>-1$이라 하자. 한 시점마다 $1+R>0$배로 불어나는 무위험 자산인 단기금융계정도 있다. $D<R<U$이면 이 모형에는 차익거래가 없다.
+
+만기가 $N$인 유럽형 옵션의 보수를 $h(S(N))$이라 하자. 시점 $n$의 노드 $i$에서 옵션 가격 $H(n,i)$는 Cox–Ross–Rubinstein(CRR) 절차에 따라 뒤에서부터 계산할 수 있다.
+
+만기에는 모든 $i=0,1,\ldots,N$에 대해 보수가 옵션의 가치다.
 
 $$
-H(n,i)=\frac{qH(n+1,i+1)+(1-q)H(n+1,i)}{1+R}
-\qquad(i=0,1,2,\ldots,n)
+H(N,i)=h(S(N,i)). \tag{1.2}
 $$
 
-여기서 $q$는 risk-neutral probability(위험 중립 확률)로 다음과 같이 계산된다.
+어떤 $n=0,\ldots,N-1$에서 다음 시점의 모든 노드 $i=0,1,\ldots,n+1$의 가치가 알려졌다면, 현재 시점의 각 $i=0,1,\ldots,n$에 대해 다음을 계산한다.
 
 $$
-q=\frac{R-D}{U-D}
+H(n,i)=\frac{qH(n+1,i+1)+(1-q)H(n+1,i)}{1+R}. \tag{1.3}
 $$
 
-옵션 payoff 함수에 대해 알아보자. 옵션은 콜옵션과 풋옵션이 있고 각각의 보수 함수는 다음과 같다.
+여기서 $q=(R-D)/(U-D)$는 위험중립 상승확률이다. 행사가격이 $K$이고 만기 주가가 $z>0$일 때 콜옵션과 풋옵션의 보수는 각각 다음과 같다.
 
 $$
-h_{\mathrm{call}}(S(n,i))=
+h^{\mathrm{call}}(z)=
 \begin{cases}
-S(n,i)-K & \text{if } S(n,i)>K,\\
-0 & \text{else}
+z-K & z>K,\\
+0 & z\le K
 \end{cases}
-=(S(n,i)-K)^+
+=(z-K)^+.
 $$
 
 $$
-h_{\mathrm{put}}(S(n,i))=
+h^{\mathrm{put}}(z)=
 \begin{cases}
-K-S(n,i) & \text{if } S(n,i)<K,\\
-0 & \text{else}
+K-z & z<K,\\
+0 & z\ge K
 \end{cases}
-=(K-S(n,i))^+,
-\qquad \text{where } K \text{ is the strike price.}
+=(K-z)^+.
 $$
 
-이제 우리는 이러한 공식을 바탕으로 간단한 이항 모형 가격 결정 모형을 코드로 작성해 보자. 여러 가지 방법으로 구현해 보고 가장 최적의 코드를 구현해 보자.
+유럽형 옵션의 이항 가격결정에 관해 교재는 참고문헌 [DMFM]을 안내한다. 이 장에서는 위 식을 바탕으로 C++ 이항 가격평가기의 여러 버전을 만들며 기능을 한 단계씩 추가한다.
 
-## 방법 1. 하나의 main 함수에 코드를 구현한다 {#method-1}
+### 보충 유도 | 위험중립확률과 후방 유도식
 
-코드의 흐름은 다음과 같다. 데이터 입력 → 정상적인 값인지 check → 차익거래가 존재하는지 check → 위험중립확률 계산 → 내가 원하는 시점의 노드에서의 주식의 가격 출력
+현재 주가를 $S$라 하자. 무위험계정으로 할인한 다음 시점 주가의 기대값이 현재 주가와 같으려면
+
+$$
+S=\frac{qS(1+U)+(1-q)S(1+D)}{1+R}
+$$
+
+이어야 한다. $S$를 약분하면 $1+R=1+D+q(U-D)$이므로 $q=(R-D)/(U-D)$다. $U>D$이므로 $D<R<U$는 $0<q<1$과 같다. 두 상태가 실제로 가능한 상황에서 $R\le D$이면 한 주를 차입으로 매수하고, $R\ge U$이면 한 주를 공매도해 대금을 무위험계정에 넣어 두 상태의 수익을 비교할 수 있다. 각 경우 적어도 한 상태에서 수익이 양수이고 다른 상태에서도 손실이 없다.
+
+상승·하락 시 옵션 가격을 $H_u,H_d$라 하자. 주식 $\Delta$주와 무위험계정에 넣은 현재 금액 $B$로 한 기간 뒤의 보수를 복제하면
+
+$$
+\begin{aligned}
+\Delta S(1+U)+(1+R)B&=H_u,\\
+\Delta S(1+D)+(1+R)B&=H_d.
+\end{aligned}
+$$
+
+두 식을 빼면 $\Delta=(H_u-H_d)/[S(U-D)]$다. 첫째 식에 $q$, 둘째 식에 $1-q$를 곱해 더하면 우변은 $qH_u+(1-q)H_d$이고 좌변은 $(1+R)(\Delta S+B)$가 된다. 복제 포트폴리오의 현재 비용 $\Delta S+B$를 구하면 식 (1.3)이 나온다. 이 계산을 만기의 보수부터 $n=0$까지 반복한다.
+
+## 1.1 프로그램 뼈대
+
+처음에는 화면에 짧은 메시지를 띄운 뒤 사용자가 읽을 수 있도록 입력을 기다리는 간단한 프로그램을 작성한다.
+
+**목록 1.1 `Main01.cpp`**
 
 ```cpp
 #include <iostream>
-#include <cmath>
 using namespace std;
 
 int main()
 {
-    double S0, U, D, R;
+   //display message
+   cout << "Hi there" << endl;
 
-    // 1단계 데이터 입력
-    cout << "S0 입력: "; cin >> S0;
-    cout << "U 입력: "; cin >> U;
-    cout << "D 입력: "; cin >> D;
-    cout << "R 입력: "; cin >> R;
-    cout << endl;
+   //pause program
+   char x; cin >> x;
 
-    // 2단계 입력된 데이터가 정상인지 확인
-    if (S0 <= 0.0 || U <= -1.0 || U <= D || R <= -1.0)
-    {
-        cout << "잘못된 데이터 입력되었습니다" << endl;
-        cout << "프로그램을 종료하겠습니다" << endl;
-        return 1;
-    }
-
-    // 3단계 차익거래 확인
-    if (R >= U || R <= D)
-    {
-        cout << "차익거래가 존재합니다" << endl;
-        cout << "프로그램을 종료하겠습니다" << endl;
-        return 1;
-    }
-
-    cout << "입력된 데이터가 잘 확인 되었습니다" << endl;
-    cout << "차익거래가 존재하지 않습니다" << endl;
-
-    // 4단계 위험중립확률 계산
-    cout << "위험 중립확률 q= " << (R - D) / (U - D) << endl;
-
-    // 5단계 내가 원하는 시점의 해당 노드에서의 주식가격 출력
-    int n, i;
-    cout << "시점 n 입력: " << endl; cin >> n;
-    cout << "노드 i 입력: " << endl; cin >> i;
-
-    cout << "S(" << n << ", " << i << ")= "
-         << S0 * pow(1 + U, i) * pow(1 + D, n - i) << endl;
-
-    return 0;
+   return 0;
 }
 ```
 
-프로그램의 각 부분은 데이터 입력 및 확인, 위험중립 확률 계산, 특정 노드에서의 주가 계산 등 서로 다른 작업을 수행한다. 이러한 작업들을 별도의 함수로 나누는 것이 바람직한 방법이기에 이제 그렇게 구현해 보자.
+1. **`#include <iostream>`**은 컴파일에 필요한 표준 입출력 헤더를 포함한다. 이 프로그램은 화면에 메시지를 쓰고 문자를 읽기 위해 이 헤더를 쓴다. 교재 설명에 `iostream.h`라는 표기가 나오지만, 목록과 표준 C++ 헤더 이름은 `<iostream>`이다.
+2. **`using namespace std;`**는 표준 라이브러리 이름을 이 파일에서 바로 찾을 수 있게 한다. 네임스페이스는 관련 이름을 묶고 같은 이름이 우연히 충돌하는 것을 방지한다. 이 줄을 지우고 `std::cout`, `std::endl`, `std::cin`으로 바꾸어도 같은 결과를 얻는다.
+3. **`int main()`**은 프로그램의 진입점이다. 실행은 본문의 여는 중괄호에서 시작하며, C++ 프로그램에는 이 진입점이 하나 있다. 반환형 `int`는 운영체제에 돌려줄 종료 상태의 자료형이다.
+4. **`//`**는 한 줄 주석을 시작한다. 그 줄 끝까지의 주석은 실행 코드에서 제외된다. 여기서는 출력과 일시 정지의 목적을 표시한다.
+5. **`cout << "Hi there" << endl;`**은 삽입 연산자 `<<`로 문자열을 표준 출력에 보낸다. 터미널에서 직접 실행하면 보통 화면에서 읽을 수 있다. `endl`은 줄바꿈을 쓰고 출력 버퍼를 비운다.
+6. **`char x; cin >> x;`**에서 첫 문장은 문자 하나를 담을 변수 `x`를 선언한다. 둘째 문장은 추출 연산자 `>>`로 표준 입력의 문자 하나를 읽어 `x`에 저장한다. 일반적인 터미널에서는 문자를 입력하고 Enter를 누른다. `x`의 값은 뒤에서 다시 사용하지 않는다. 실행이 끝날 때 창이 닫히는 환경에서 메시지를 읽을 시간을 주는 코드다. 입력이 파일이나 파이프로 이미 공급되었거나 입력 끝에 도달한 경우 기다리는 동작은 달라진다. 교재의 후속 예제에서는 이 두 문장을 생략하며, 필요하면 다시 넣을 수 있다.
+7. **`return 0;`**은 프로그램을 종료하고 성공을 나타내는 값 0을 운영체제에 돌려준다. 0이 아닌 종료 상태는 일반적으로 실패를 나타내는 데 쓴다.
+
+### 빌드와 실행
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic Main01.cpp -o main01
+printf 'x\n' | ./main01
+```
+
+표준 출력에서 `Hi there` 한 줄과 종료 상태 0을 확인했다. 이번 목록은 가격을 계산하기 위한 프로그램 진입점과 입출력의 뼈대까지 보여준다. 다음 절에서는 모형 입력값을 받아 검증하고 위험중립확률과 노드의 주가를 계산한다.
+
+출처는 Maciej J. Capiński·Tomasz Zastawniak, *Numerical Methods in Finance with C++*, Cambridge University Press, 2012, Chapter 1 “Binomial pricer” 도입부와 §1.1 “Program shell”, 인쇄본 1–4쪽이다.
