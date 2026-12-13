@@ -1,0 +1,53 @@
+name: Check public CSEG437 sources
+on:
+  push:
+    branches:
+      - codex/cseg437-source-probe
+    paths:
+      - .github/workflows/cseg437-source-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Read the original playlist order
+        env:
+          YOUTUBE_PLAYLIST: https://www.youtube.com/playlist?list=PLZtMMLWNjLqlTFGHsPDmLG2XgoV1iBJ6L
+        run: |
+          python -m pip install 'yt-dlp[default]==2026.12.12'
+          python -m yt_dlp --socket-timeout 10 --retries 0 --extractor-retries 0 --flat-playlist --dump-single-json "$YOUTUBE_PLAYLIST" > playlist.json
+          python - <<'PY'
+          import json, re
+          with open("playlist.json", encoding="utf-8") as source:
+              playlist = json.load(source)
+          expected_first = ["A9plk9Uw3p4", "OPW2or7YHw4", "V3I4KgaNoPk", "_gFdU4w4m0k"]
+          entries = playlist.get("entries", [])
+          if [item.get("id") for item in entries[:4]] != expected_first:
+              raise SystemExit("Playlist did not return the four verified initial videos in order.")
+          chapters = {}
+          for position, item in enumerate(entries, 1):
+              match = re.match(r"(\\d+)\\s*[-.]\\s*(\\d+)", item.get("title") or "")
+              if match:
+                  chapters.setdefault(int(match[1]), []).append({
+                      "position": position, "id": item["id"], "title": item["title"]
+                  })
+          for number, videos in sorted(chapters.items()):
+              print(f"Unit {number}: {len(videos)} video(s)")
+          if 2 not in chapters:
+              raise SystemExit("No verified videos matched unit 2.")
+          print(json.dumps(chapters[2], ensure_ascii=False))
+          with open("unit2-first.txt", "w", encoding="utf-8") as target:
+              target.write(chapters[2][0]["id"])
+          PY
+      - name: Check a public caption track without publishing the text
+        run: |
+          video_id=$(cat unit2-first.txt)
+          python -m yt_dlp --no-playlist --skip-download --socket-timeout 10 --retries 0 --extractor-retries 0 --js-runtimes node --write-subs --write-auto-subs --sub-langs 'ko.*,en.*' --sub-format vtt -o 'caption.%(ext)s' "https://www.youtube.com/watch?v=$video_id"
+          find . -maxdepth 1 -name 'caption.*.vtt' -size +20c -print | grep -q .
