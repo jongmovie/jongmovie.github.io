@@ -43,11 +43,16 @@ jobs:
           if 2 not in chapters:
               raise SystemExit("No verified videos matched unit 2.")
           print(json.dumps(chapters, ensure_ascii=False))
-          with open("unit2-first.txt", "w", encoding="utf-8") as target:
-              target.write(chapters[2][0]["id"])
+          unmatched = [{"position": p, "id": e.get("id"), "title": e.get("title")}
+                       for p,e in enumerate(entries,1)
+                       if not re.match(r"(\d+)\s*[-.]\s*(\d+)", e.get("title") or "")]
+          print("Unnumbered entries: " + json.dumps(unmatched,ensure_ascii=False))
           PY
-      - name: Check a public caption track without publishing the text
+      - name: Check the other three videos in unit 2
         run: |
-          video_id=$(cat unit2-first.txt)
-          python -m yt_dlp --no-playlist --skip-download --socket-timeout 10 --retries 0 --extractor-retries 0 --js-runtimes node --write-subs --write-auto-subs --sub-langs 'ko.*,en.*' --sub-format vtt -o 'caption.%(ext)s' "https://www.youtube.com/watch?v=$video_id"
-          find . -maxdepth 1 -name 'caption.*.vtt' -size +20c -print | grep -q .
+          for video_id in yun0Ljq3LTY DdiW8ruFHHM s07Q5f31Jiw; do
+            printf '%s\n' "Checking $video_id"
+            if python -m yt_dlp --no-playlist --skip-download --socket-timeout 10 --retries 0 --extractor-retries 0 --js-runtimes node --write-subs --write-auto-subs --sub-langs 'ko.*,en.*' --sub-format vtt -o "$video_id.%(ext)s" "https://www.youtube.com/watch?v=$video_id"; then
+              find . -maxdepth 1 -name "$video_id.*.vtt" -size +20c -print
+            fi
+          done
