@@ -10,7 +10,7 @@ series_index: 10
 source_chapter: "5. 스레드 레이아웃과 인덱싱"
 source_section: "5. 스레드 레이아웃과 인덱싱"
 source_pdf_start: 19
-source_pdf_end: 20
+source_pdf_end: 21
 ---
 
 CUDA에서 스레드 레이아웃은 그리드와 블록의 크기에 따라 결정된다. 그리고 블록 크기를 결정할 때는 커널의 성능 특성과 GPU 자원의 제한을 고려해야 한다. 이때, 블록 및 그리드 크기와 레지스터나 공유 메모리 크기 등도 제한이 있는 자원에 속한다. 이러한 제한을 이해하고 있으면 더 효율적인 커널이 구현 가능하다.
@@ -90,9 +90,35 @@ int main()
     auto duration5 = std::chrono::duration_cast<std::chrono::microseconds>(end5 - start5);
 
     cudaFree(da); cudaFree(db); cudaFree(dc);
+
+    std::cout << "CPU Total: " << duration1.count() << " us" << std::endl;
+    std::cout << "Host to Device Data Trans: " << duration2.count() << " us" << std::endl;
+    std::cout << "Kernel function: " << duration3.count() << " us" << std::endl;
+    std::cout << "Device to Host Data Trans: " << duration4.count() << " us" << std::endl;
+    std::cout << "CUDA Total: " << duration5.count() << " us" << std::endl;
+
+    /*검산*/
+    bool result = true;
+    for (int i = 0; i < NUM_DATA; i++)
+    {
+        if (hc[i] != c[i])
+        {
+            std::cout << "[" << i << "]th result is not matched!" << std::endl;
+            std::cout << "c[" << i << "]: " << c[i] << ", " << "hc[" << i << "]: " << hc[i] << std::endl;
+            result = false;
+        }
+    }
+
+    if (result) std::cout << "GPU works well!" << std::endl;
+
+    delete[] a, b, c, hc;
+    return 0;
+}
 ```
 
-**출처** · 《3장(수정본).pdf》, 「5. 스레드 레이아웃과 인덱싱」, PDF 19–20쪽(5.2절 직전까지).
+![원문 벡터 합 실행 화면](/assets/img/cuda-parallel-computing/5/page21-vector-output.png)
+
+**출처** · 《3장(수정본).pdf》, 「5. 스레드 레이아웃과 인덱싱」, PDF 19–21쪽(5.2절 직전까지).
 
 ## 최신 이론·기술 보충
 
